@@ -5,7 +5,8 @@ kind: flow
 interaction_scope: multi-party
 composition: atomic
 data_mode: discrete
-status: draft
+stage: draft
+implementation: none
 roadmap_step: 2
 profile_status: beyond-current-profile
 profile_gaps:

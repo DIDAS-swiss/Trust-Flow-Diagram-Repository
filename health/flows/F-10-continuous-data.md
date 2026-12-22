@@ -5,7 +5,8 @@ kind: flow
 interaction_scope: unresolved
 composition: unresolved
 data_mode: continuous
-status: draft
+stage: draft
+implementation: none
 roadmap_step: 3
 profile_status: beyond-current-profile
 profile_gaps:

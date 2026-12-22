@@ -7,7 +7,6 @@ noga: null
 families:
   - id: trust-infrastructure
     title: The trust infrastructure itself
-    status: stable
     conditions:
       # The reference model is what every other family requires and nothing
       # requires it. It is the root of the composition graph.
@@ -16,14 +15,19 @@ families:
     flows:
       - id: registration
         title: Registration and trust setup
+        stage: draft
+        implementation: none
       - id: issuance
         title: Credential issuance
+        stage: draft
+        implementation: none
       - id: verification
         title: Credential verification
+        stage: draft
+        implementation: none
   - id: unlinkable-presentation
     title: Unlinkable presentation of the e-ID
     directory: Unlinkable e-ID use
-    status: draft
     # A reusable block: sector flows use it for their presentation step and
     # require the state it establishes. The six-verifier walkthrough shows it
     # used by verifiers in five sectors.
@@ -36,7 +40,9 @@ families:
     flows:
       - id: unlinkable-presentation
         title: Unlinkable presentation of the e-ID
-        status: specified
+        stage: draft
+        implementation: none
       - id: six-verifier-walkthrough
         title: Unlinkable e-ID use at a nightclub, hotel, Coop, vending machine, adult website and Swisscom
-        status: specified
+        stage: draft
+        implementation: none

@@ -10,7 +10,6 @@ families:
   - id: immunization
     title: Immunization and vaccination records
     directory: likec4-health
-    status: draft
     # No `functions` block, deliberately.
     #
     # This family spans ten flows with different primary functions: actor
@@ -57,8 +56,9 @@ families:
         data_mode: discrete
         profile_status: mixed
         title: Becoming an actor in the health trust domain
-        status: draft
         diagram: diagrams/F-01-becoming-an-actor.png
+        stage: draft
+        implementation: prototype
       - id: F-02
         kind: flow
         interaction_scope: multi-party
@@ -66,8 +66,9 @@ families:
         data_mode: discrete
         profile_status: mixed
         title: Recording an administered dose
-        status: draft
         diagram: diagrams/F-02-recording-a-dose.png
+        stage: draft
+        implementation: prototype
       - id: F-03
         kind: flow
         interaction_scope: multi-party
@@ -76,8 +77,9 @@ families:
         profile_status: mixed
         profile_gaps: [GP-08, GP-09]
         title: Presenting vaccination evidence with minimal disclosure
-        status: draft
         diagram: diagrams/F-03-minimal-disclosure.png
+        stage: draft
+        implementation: prototype
       - id: F-04
         kind: flow
         interaction_scope: multi-party
@@ -86,8 +88,9 @@ families:
         profile_status: mixed
         profile_gaps: [GP-01]
         title: Check-in at the practice
-        status: draft
         diagram: diagrams/F-04-practice-check-in.png
+        stage: draft
+        implementation: prototype
       - id: F-05
         kind: flow
         interaction_scope: multi-party
@@ -96,8 +99,9 @@ families:
         profile_status: mixed
         profile_gaps: [GP-06]
         title: Prescription and its redemption
-        status: draft
         diagram: diagrams/F-05-prescription-redemption.png
+        stage: draft
+        implementation: prototype
       - id: F-06
         kind: flow
         interaction_scope: multi-party
@@ -106,8 +110,9 @@ families:
         profile_status: mixed
         profile_gaps: [GP-06, GP-07]
         title: Correction, suspension and revocation
-        status: draft
         diagram: diagrams/F-06-correction.png
+        stage: draft
+        implementation: prototype
       - id: F-07
         kind: transformation
         interaction_scope: local
@@ -116,7 +121,8 @@ families:
         profile_status: mixed
         profile_gaps: [GP-02]
         title: Projecting a presented credential into FHIR and openEHR
-        status: draft
+        stage: draft
+        implementation: prototype
       - id: F-08
         kind: flow
         interaction_scope: multi-party
@@ -125,7 +131,8 @@ families:
         profile_status: beyond-current-profile
         profile_gaps: [GP-01, GP-02, GP-10]
         title: Assembling an International Patient Summary from held credentials
-        status: draft
+        stage: draft
+        implementation: none
       - id: F-09
         kind: flow
         interaction_scope: multi-party
@@ -134,7 +141,8 @@ families:
         profile_status: beyond-current-profile
         profile_gaps: [GP-03]
         title: Secondary use under revocable research consent
-        status: draft
+        stage: draft
+        implementation: none
       - id: F-10
         kind: flow
         interaction_scope: unresolved
@@ -143,7 +151,8 @@ families:
         profile_status: beyond-current-profile
         profile_gaps: [GP-04, GP-05]
         title: Wearables and continuous data
-        status: draft
+        stage: draft
+        implementation: none
 
   # A coverage survey runs under a statistical mandate rather than the Human
   # Research Act. It samples rather than recruits, and the stratum the analysis
@@ -154,7 +163,6 @@ families:
   - id: public-health-statistics
     title: Population health statistics
     directory: likec4-health
-    status: draft
     # No `functions` block, deliberately.
     #
     # research-and-development is the closest entry in the catalogue and it is
@@ -187,5 +195,6 @@ families:
         profile_status: mixed
         profile_gaps: [GP-08, GP-09]
         title: Answering the national coverage survey
-        status: draft
         diagram: diagrams/F-11-coverage-survey.png
+        stage: draft
+        implementation: none

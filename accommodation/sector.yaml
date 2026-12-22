@@ -12,7 +12,6 @@ families:
   # decision: different sectors, legal bases and statutory records.
   - id: guest-registration
     title: Guest registration
-    status: draft
     functions:
       primary: regulatory-compliance
       supporting: [identity-proofing, records-management]
@@ -26,4 +25,5 @@ families:
     flows:
       - id: hotel-check-in
         title: Hotel check-in
-        status: specified
+        stage: draft
+        implementation: none

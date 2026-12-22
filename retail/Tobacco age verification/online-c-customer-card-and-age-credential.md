@@ -5,7 +5,8 @@ kind: flow
 interaction_scope: multi-party
 composition: atomic
 data_mode: discrete
-status: draft
+stage: draft
+implementation: none
 requested_claims: "customer number (card), age_over_18, name (age credential)"
 credentials:
   - "Customer card (retailer) and age credential (e-ID or industry-standard credential)"

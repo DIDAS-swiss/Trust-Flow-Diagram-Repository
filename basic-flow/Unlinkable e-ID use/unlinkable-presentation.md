@@ -5,7 +5,8 @@ kind: flow
 interaction_scope: multi-party
 composition: atomic
 data_mode: discrete
-status: specified
+stage: draft
+implementation: none
 parameters:
   requested_claims: set by the flow that uses this block, e.g. age_over_18, or name, first names, date of birth, nationality
 actors:

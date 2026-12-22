@@ -5,7 +5,8 @@ kind: flow
 interaction_scope: multi-party
 composition: atomic
 data_mode: discrete
-status: draft
+stage: draft
+implementation: none
 requested_claims: "age_over_18"
 credentials:
   - "Private age credential (issued as in Online B or Point of sale B)"

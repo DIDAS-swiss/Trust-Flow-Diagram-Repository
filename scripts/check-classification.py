@@ -84,10 +84,12 @@ CONDITION_KINDS = {"evidence", "fact", "relationship", "outcome"}
 # Directories at the repository root that are not sectors.
 NOT_SECTORS = {".git", ".github", "assets", "scripts", "node_modules"}
 
-# A family is a body of work. A flow is one exchange inside it. They move at
-# different speeds, so they have different vocabularies.
-FAMILY_STATUS = {"draft", "specified", "in-progress", "stable"}
-FLOW_STATUS = {"draft", "specified", "roadmap", "partial", "implemented", "in-progress", "stable"}
+# Two questions, two fields (GOVERNANCE.md, D1 to D4). `stage` is how far the
+# flow document has got and who approved it; `implementation` is how far an
+# implementation has got, in the use-case repository's evidence vocabulary.
+# A family carries neither: it is a grouping, read from its flows.
+FLOW_STAGES = ["draft", "reviewed", "reference", "deprecated"]
+IMPLEMENTATION = ["none", "design", "prototype", "pilot", "production"]
 
 NOGA_KEYS = ("division", "division_title", "section", "section_title", "scheme")
 
@@ -634,14 +636,14 @@ def scaffold(name: str, division: str | None, catalogue: Catalogue | None) -> in
         "families:",
         "  - id: example-family       # kebab-case, stable, referenced from elsewhere",
         "    title: Example family",
-        "    status: draft            # draft | specified | in-progress | stable",
         "    functions:",
         "      primary: ...           # run --functions <search> and paste what it prints",
         "      supporting: []",
         "    flows:",
         "      - id: F-01",
         "        title: What this flow shows",
-        "        status: draft",
+        "        stage: draft          # draft | reviewed | reference | deprecated",
+        "        implementation: none  # none | design | prototype | pilot | production",
         "",
     ])
 
@@ -864,10 +866,10 @@ def check_sector(path: Path, catalogue: Catalogue | None, functions: Functions |
         if not family.get("title"):
             errors.append(f"{fam_where}: `title` is required")
 
-        status = family.get("status")
-        if status not in FAMILY_STATUS:
+        if "status" in family:
             errors.append(
-                f"{fam_where}: `status` is {status!r}; expected one of {sorted(FAMILY_STATUS)}"
+                f"{fam_where}: a family carries no `status`; its flows carry `stage` and "
+                f"`implementation` (GOVERNANCE.md, D4)"
             )
 
         # The reference model is not a sector, so it does not do sector work.
@@ -905,11 +907,17 @@ def check_sector(path: Path, catalogue: Catalogue | None, functions: Functions |
             if not flow.get("title"):
                 errors.append(f"{flow_where}: `title` is required")
 
-            flow_status = flow.get("status")
-            if flow_status is not None and flow_status not in FLOW_STATUS:
+            if "status" in flow:
                 errors.append(
-                    f"{flow_where}: `status` is {flow_status!r}; expected one of {sorted(FLOW_STATUS)}"
+                    f"{flow_where}: `status` is replaced by `stage` and `implementation` "
+                    f"(GOVERNANCE.md, D1)"
                 )
+            for field, allowed in (("stage", FLOW_STAGES), ("implementation", IMPLEMENTATION)):
+                value = flow.get(field)
+                if value not in allowed:
+                    errors.append(
+                        f"{flow_where}: `{field}` is {value!r}; expected one of {allowed}"
+                    )
 
             diagram = flow.get("diagram")
             if diagram and not (path / diagram).exists():

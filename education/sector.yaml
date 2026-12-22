@@ -10,7 +10,6 @@ families:
   # One family so far, so the flows sit directly under the sector directory.
   - id: certificates-and-enrolment
     title: Certificates and enrolment
-    status: in-progress
     conditions:
       # Two provides because two kinds of work share this family: the school
       # issues, the university enrols. Splitting the family would split these.
@@ -25,10 +24,15 @@ families:
     flows:
       - id: high-school-certificate-issuance
         title: High school certificate issuance
+        stage: draft
+        implementation: none
       - id: university-immatriculation
         title: University immatriculation
+        stage: draft
+        implementation: none
       - id: matura-credential-issuance-without-eid
         # Extends high-school-certificate-issuance. The student is identified
         # with the school account, so this flow alone does not need eid-held.
         title: Issuing a Matura credential without the e-ID (DIDAS proposal)
-        status: draft
+        stage: draft
+        implementation: none
