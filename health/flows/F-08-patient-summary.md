@@ -5,7 +5,7 @@ kind: flow
 interaction_scope: multi-party
 composition: composed
 data_mode: discrete
-status: roadmap
+status: draft
 roadmap_step: 2
 profile_status: beyond-current-profile
 profile_gaps:
