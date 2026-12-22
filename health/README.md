@@ -168,8 +168,8 @@ interaction scope that decides whether a sequence view is possible.
 | Flow | Why there is no diagram |
 | --- | --- |
 | F-07 | `kind: transformation`, `interaction_scope: local`. It happens inside one relying party after a presentation has completed, so a sequence diagram would show one lifeline |
-| F-08 | `multi-party` and `composed`, so a view is possible. It is `roadmap` and not yet modelled |
-| F-09 | `multi-party` and `atomic`, a presentation to a research role under its own entitlement rather than a composition of F-03. `roadmap` and not yet modelled |
+| F-08 | `multi-party` and `composed`, so a view is possible. It is not built (`implementation: none`) and not yet modelled |
+| F-09 | `multi-party` and `atomic`, a presentation to a research role under its own entitlement rather than a composition of F-03. Not built (`implementation: none`) and not yet modelled |
 | F-10 | `interaction_scope: unresolved`. What a continuing measurement exchange looks like is one of the questions the flow leaves open, so there is no exchange to draw |
 
 F-08, F-09 and F-10 each depend on a mechanism the current Swiss Profiles do not

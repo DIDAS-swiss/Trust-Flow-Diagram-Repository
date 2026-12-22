@@ -12,7 +12,6 @@ families:
   # decision: different sectors, legal bases and statutory records.
   - id: subscriber-identification
     title: Subscriber identification
-    status: draft
     functions:
       primary: relationship-onboarding
       supporting: [identity-proofing, regulatory-compliance, records-management]
@@ -26,4 +25,5 @@ families:
     flows:
       - id: sim-registration
         title: SIM registration
-        status: specified
+        stage: draft
+        implementation: none

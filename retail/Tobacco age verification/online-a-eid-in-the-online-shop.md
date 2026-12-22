@@ -7,7 +7,8 @@ composition: composed
 built_from:
   - basic-flow/unlinkable-presentation
 data_mode: discrete
-status: draft
+stage: draft
+implementation: none
 requested_claims: "age_over_18, name"
 credentials:
   - "e-ID (fedpol, batch)"

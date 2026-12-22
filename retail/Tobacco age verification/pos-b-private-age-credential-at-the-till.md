@@ -5,7 +5,8 @@ kind: flow
 interaction_scope: multi-party
 composition: atomic
 data_mode: discrete
-status: draft
+stage: draft
+implementation: none
 requested_claims: "age_over_18 (and the photo, if the industry standard requires it)"
 credentials:
   - "Private age credential (industry standard: age_over_18, name; several issuers)"
