@@ -55,7 +55,9 @@ sequenceDiagram
 | Age-check system | Required for sales through vending machines and the internet; amendment of 20 June 2025, not yet in force | TabPG Art. 23a ([BBl 2025 2038](https://www.fedlex.admin.ch/eli/fga/2025/2038/de)) |
 
 Read on Fedlex on 2026-11-11 in the version in force on that day, for the
-BGEID in the referendum text.
+BGEID in the referendum text. The BGEID is not in force (checked on
+2026-12-22); its status is in the
+[unlinkable presentation block](../basic-flow/Unlinkable%20e-ID%20use/unlinkable-presentation.md#governance).
 
 ## Open points
 

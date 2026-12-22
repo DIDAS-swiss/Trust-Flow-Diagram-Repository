@@ -94,21 +94,28 @@ All swiyu sources were read on 2026-11-11 at the commits in the links.
 ## Governance
 
 The e-ID Act (BGEID) of 20 December 2024 was accepted in the vote of
-28 September 2025 ([BBl 2026 1165](https://www.fedlex.admin.ch/eli/fga/2026/1165/de))
-and is not yet in force. The Federal Council sets the date (Art. 36 para. 2);
-its press release of 30 June 2026 expects the trust infrastructure to start in
-the first half of 2027. BGEID articles below cite the referendum text,
-[BBl 2025 20](https://www.fedlex.admin.ch/eli/fga/2025/20/de).
+28 September 2025; the Federal Council certified the result on 30 April 2026
+([BBl 2026 1165](https://www.fedlex.admin.ch/eli/fga/2026/1165/de)). The Act is
+not in force: on 2026-12-22 Fedlex had no publication of it in the Official
+Compilation (AS) and no SR number. The Federal Council sets the date
+(Art. 36 para. 2). In its
+[press release of 30 June 2026](https://www.admin.ch/de/newnsb/4ZNYpSk3J1-U)
+it expects the trust infrastructure to start operating in the first half of
+2027, independently of the e-ID, and intends to put the BGEID into force at
+least in part at that time, without naming the parts. The date for introducing
+the e-ID is to be announced later. BGEID articles below cite the referendum
+text, [BBl 2025 20](https://www.fedlex.admin.ch/eli/fga/2025/20/de).
 
 | Role | Who | Basis |
 | --- | --- | --- |
 | Issuer of the e-ID | fedpol | BGEID [Art. 13](https://www.fedlex.admin.ch/eli/fga/2025/20/de#art_13) |
 | Base and trust registers | Federal Office of Information Technology (BIT) provides both | BGEID [Art. 2](https://www.fedlex.admin.ch/eli/fga/2025/20/de#art_2), [Art. 3](https://www.fedlex.admin.ch/eli/fga/2025/20/de#art_3) |
-| Verifier oversight | A verifier may request e-ID data only where the law provides for an identity check or where it is strictly necessary for the reliability of the transaction. If a verifier breaches this, the BIT records it in the trust register, visible to the holder at a transaction, and can exclude the verifier. | BGEID [Art. 23 para. 1–2](https://www.fedlex.admin.ch/eli/fga/2025/20/de#art_23) |
+| Verifier oversight | A verifier may request e-ID data only where the law provides for an identity check or where it is strictly necessary for the reliability of the transaction. If a verifier breaches this, the BIT records it in the trust register, visible to the holder at a transaction, and can exclude the verifier. Planned, not adopted: verifiers are to record the data they request and its purpose in a public federal register in advance; the wallet warns the holder if the registration is missing or a request asks for more ([BJ, 25 February 2026](https://www.bj.admin.ch/de/newnsb/L6Nbf7gStnDm)). | BGEID [Art. 23 para. 1–2](https://www.fedlex.admin.ch/eli/fga/2025/20/de#art_23); planned measure: BJ announcement |
 | In-person alternative | Whoever accepts the e-ID must also accept an identity document under Art. 14 when the holder appears in person | BGEID [Art. 25](https://www.fedlex.admin.ch/eli/fga/2025/20/de#art_25) |
 
-All legal texts were read on Fedlex on 2026-11-11, for the BGEID in the
-referendum text. Sector-specific legal bases are in the sector flows.
+The status of the BGEID was checked on Fedlex and in the Federal Council's
+releases on 2026-12-22. The other legal texts were read on Fedlex on 2026-11-11,
+for the BGEID in the referendum text. Sector-specific legal bases are in the sector flows.
 
 ## Open points
 

@@ -55,7 +55,9 @@ sequenceDiagram
 | In-person alternative | Whoever accepts the e-ID must also accept an identity document when the holder appears in person | BGEID [Art. 25](https://www.fedlex.admin.ch/eli/fga/2025/20/de#art_25), not yet in force |
 
 Read on Fedlex on 2026-11-11 in the version in force on that day, for the
-BGEID in the referendum text.
+BGEID in the referendum text. The BGEID is not in force (checked on
+2026-12-22); its status is in the
+[unlinkable presentation block](../basic-flow/Unlinkable%20e-ID%20use/unlinkable-presentation.md#governance).
 
 ## Open points
 
