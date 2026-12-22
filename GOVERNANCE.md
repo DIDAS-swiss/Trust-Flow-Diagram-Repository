@@ -1,30 +1,29 @@
 # Governance
 
-> **Proposal, not in force.** This document sets out the decisions this
-> repository needs on lifecycle stages, roles and review. Each open decision is
-> marked **Decision D*n*** with a recommendation. Until they are taken, the
-> status vocabulary in [CLASSIFICATION.md](CLASSIFICATION.md#status-vocabulary)
-> applies unchanged.
+> **Decided on 22 December 2026.** The recommendations below were accepted as
+> they stand. Two decisions are not complete: **D6** names the roles but not yet
+> who holds them, and **D8** waits for agreement with Accelerate. Each decision
+> keeps its number so that later changes can refer to it.
 
-## Why a decision is needed
+## Why these decisions were needed
 
-One `status` field answers two different questions today:
+Until 22 December 2026, one `status` field answered two different questions:
 
 1. **How far has the flow document got?** Is it a transcription of a workshop
    board, a reviewed description, or a reference that others may build on?
 2. **How far has an implementation got?** Is there nothing yet, a demo, a pilot,
    or a system in production?
 
-The values mix both. `draft` and `specified` describe the document; `roadmap`,
-`partial` and `implemented` describe code; `in-progress` and `stable` could mean
-either. Families have a second vocabulary of their own. On 22 December 2026 the
+The values mixed both. `draft` and `specified` describe the document; `roadmap`,
+`partial` and `implemented` described code; `in-progress` and `stable` could mean
+either. Families had a second vocabulary of their own. On 22 December 2026 the
 eleven health flows read as *Implemented* while their documents were drafts,
 which is how the mix shows up to a reader.
 
-Nothing in the repository says who may move a flow from one value to another,
-or on what evidence. The status is set by whoever writes the pull request.
+Nothing in the repository said who may move a flow from one value to another,
+or on what evidence. The status was set by whoever wrote the pull request.
 
-| Value | Used by | What it says today |
+| Value | Used by, on 22 December 2026 | What it said |
 | --- | --- | --- |
 | `draft` | 20 flows, 8 families | The document is unreviewed |
 | `specified` | 7 flows | The document is written out; reviewed by nobody in particular |
@@ -37,12 +36,12 @@ or on what evidence. The status is set by whoever writes the pull request.
 Ten flows, in banking, education and the basic flow, carry no status and show
 their family's.
 
-## Proposal
+## Decisions
 
 ### Two fields instead of one
 
 **Decision D1: separate the document stage from the implementation status.**
-Recommended. Every flow carries `stage` (how far the document has got) and
+Decided. Every flow carries `stage` (how far the document has got) and
 `implementation` (how far an implementation has got). The homepage shows both.
 
 The implementation status reuses the *evidence status* of the
@@ -51,7 +50,7 @@ so the same word means the same thing in both places.
 
 ### Document stages
 
-**Decision D2: the stages and their criteria.** Recommended:
+**Decision D2: the stages and their criteria.** Decided:
 
 | Stage | Meaning | Criteria to reach it | Who approves |
 | --- | --- | --- | --- |
@@ -73,7 +72,7 @@ industry trust framework.
 
 ### Implementation status
 
-**Decision D3: the implementation values.** Recommended, from the use-case
+**Decision D3: the implementation values.** Decided, from the use-case
 repository's evidence status:
 
 | Value | Meaning | Evidence |
@@ -90,17 +89,14 @@ approver beyond the merge; it needs the link.
 
 ### Families
 
-**Decision D4: families carry no status of their own.** Recommended. A family is
-a grouping; its stage is read from its flows. The homepage shows the flows. If a
-family status is kept, it should be derived by the check (for example, the
-lowest stage among its flows) rather than set by hand.
+**Decision D4: families carry no status of their own.** Decided. A family is
+a grouping; its stage is read from its flows. The homepage shows the flows.
 
 ### Mapping today's values
 
-**Decision D5: how today's values move to the new fields.** Recommended, applied
-in one pull request after D1 to D4 are decided:
+**Decision D5: how the former values move to the new fields.** Decided:
 
-| Today | `stage` | `implementation` |
+| Former value | `stage` | `implementation` |
 | --- | --- | --- |
 | `draft` | `draft` | `none`, unless the flow names an implementation |
 | `specified` | `draft` (no review is recorded) | `none` |
@@ -113,7 +109,7 @@ flows were reviewed by anyone but their author.
 
 ## Roles
 
-**Decision D6: the roles and who holds them.** Recommended, aligned with the
+**Decision D6: the roles and who holds them.** Roles decided, aligned with the
 use-case repository:
 
 | Role | In this repository |
@@ -124,9 +120,11 @@ use-case repository:
 | **Domain steward** | Approves `reference` and `deprecated` for a sector. Shared with the use-case repository's [STEWARDS.md](https://github.com/DIDAS-swiss/use-case-repository/blob/main/STEWARDS.md), so a sector has one steward across both repositories |
 | **Initiative leads** | Act as domain steward where none is named, and decide escalations |
 
-Who holds each role is not proposed here: **D6** names the people or teams.
+Who holds each role is still to be named. Until then the initiative leads act
+as flow reviewers and domain stewards, and a flow cannot reach `reviewed` with
+its author as the only reviewer.
 
-**Decision D7: the review rule.** Recommended: a change to a flow's stage, or to
+**Decision D7: the review rule.** Decided: a change to a flow's stage, or to
 governance metadata, needs one approving review by someone other than the
 author; editorial corrections and new drafts can be merged by a maintainer.
 Enforced with branch protection on `main` and a `CODEOWNERS` file once the roles
@@ -140,19 +138,19 @@ whose source is Accelerate-GmbH/industry-function-graph. Decisions about those
 vocabularies are taken there; this repository proposes and adopts (see
 [CLASSIFICATION.md](CLASSIFICATION.md#conditions-that-upstream-does-not-have-yet)).
 
-**Decision D8: who may accept automated proposals upstream.** To be agreed with
-Accelerate: whether issues opened by this repository's workflow are welcome, who
+**Decision D8: who may accept automated proposals upstream.** Open, to be agreed
+with Accelerate: whether issues opened by this repository's workflow are welcome, who
 triages them, and the token that opens them.
 
 ## Decisions at a glance
 
-| | Decision | Recommendation |
+| | Decision | Outcome |
 | --- | --- | --- |
-| D1 | Separate document stage and implementation status | Yes |
-| D2 | Stages `draft`, `reviewed`, `reference`, `deprecated`, with the criteria above | Yes |
-| D3 | Implementation values from the use-case repository's evidence status | Yes |
-| D4 | No hand-set family status | Yes, or derive it |
-| D5 | Mapping of today's values | As in the table |
-| D6 | Roles, and who holds them | Roles as above; holders to be named |
-| D7 | One review by a non-author for stage and governance changes | Yes |
-| D8 | Automated proposals to the upstream graph | Agree with Accelerate |
+| D1 | Separate document stage and implementation status | Decided |
+| D2 | Stages `draft`, `reviewed`, `reference`, `deprecated`, with the criteria above | Decided |
+| D3 | Implementation values from the use-case repository's evidence status | Decided |
+| D4 | No hand-set family status | Decided |
+| D5 | Mapping of the former values | Decided, as in the table |
+| D6 | Roles, and who holds them | Roles decided; holders to be named |
+| D7 | One review by a non-author for stage and governance changes | Decided; enforced once D6 names the holders |
+| D8 | Automated proposals to the upstream graph | Open, to be agreed with Accelerate |
