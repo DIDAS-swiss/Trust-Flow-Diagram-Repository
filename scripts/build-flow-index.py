@@ -130,35 +130,71 @@ def markdown(rows):
     return "\n".join(out)
 
 
+def status_key(label):
+    """CSS class for a status label: the vocabulary key, e.g. in-progress."""
+    for key, value in STATUS.items():
+        if value == label:
+            return key
+    return "unknown"
+
+
 def html_table(rows):
+    """Landing page table: a header row per sector, then family, flow and status.
+
+    On narrow screens the stylesheet stacks each row, so the table needs no
+    sideways scrolling on a phone.
+    """
     e = html.escape
-    out = ['<div class="flow-index">', '<table>', '<thead><tr><th>Sector</th><th>NOGA</th>'
-           '<th>Use case family</th><th>Flow</th><th>Status</th></tr></thead>', '<tbody>']
-    groups = {}
+    counts = {}
     for r in rows:
-        groups.setdefault((r["sector"], r["family"]), []).append(r)
-    seen_sector = set()
-    for (sector, family), items in groups.items():
+        counts[r["status"]] = counts.get(r["status"], 0) + 1
+    sectors = []
+    for r in rows:
+        if not sectors or sectors[-1][0] != r["sector_dir"]:
+            sectors.append((r["sector_dir"], []))
+        sectors[-1][1].append(r)
+
+    out = ['<div class="flow-summary">',
+           f'<span class="flow-total"><strong>{len(rows)}</strong> flows in '
+           f'<strong>{len(sectors)}</strong> sectors</span>',
+           '<span class="flow-legend">']
+    for key, label in STATUS.items():
+        if label in counts:
+            out.append(f'<span class="status status-{key}">{e(label)} {counts[label]}</span>')
+    out += ['</span>', '</div>', '<div class="flow-index">', '<table>',
+            '<thead><tr><th scope="col">Use case family</th><th scope="col">Flow</th>'
+            '<th scope="col">Status</th></tr></thead>']
+    for sector_dir, items in sectors:
         r0 = items[0]
-        for i, r in enumerate(items):
-            kind = "blob" if os.path.isfile(os.path.join(ROOT, r["path"])) else "tree"
-            link = f"{REPO}/{kind}/main/{quote(r['path'])}"
-            cells = []
-            if i == 0:
-                label = e(sector)
-                extra = ""
-                if r0["sector_dir"] in SITE_DIAGRAM and sector not in seen_sector:
-                    extra = f' <a class="diagram" href="{SITE_DIAGRAM[r0["sector_dir"]]}">Interactive diagram</a>'
-                seen_sector.add(sector)
-                title = f' title="NOGA 2025 division {e(str(r0["noga"]))}, {e(r0["noga_title"])}"' if r0["noga"] else ""
-                cells.append(f'<td rowspan="{len(items)}"><a href="{REPO}/tree/main/{quote(r0["sector_dir"])}">{label}</a>{extra}</td>')
-                cells.append(f'<td rowspan="{len(items)}"{title}>{e(str(r0["noga"] or "Reference"))}</td>')
-                cells.append(f'<td rowspan="{len(items)}">{e(family)}</td>')
-            cells.append(f'<td><a href="{link}">{e(r["flow"])}</a></td>')
-            cells.append(f'<td><span class="status">{e(r["status"])}</span></td>')
-            out.append("<tr>" + "".join(cells) + "</tr>")
-    out += ["</tbody>", "</table>", "</div>",
-            f'<p class="section-note">{len(rows)} flows, generated from the sector metadata.</p>']
+        noga = (f'<span class="noga" title="NOGA 2025 division {e(str(r0["noga"]))}: {e(r0["noga_title"])}">'
+                f'NOGA {e(str(r0["noga"]))}</span>') if r0["noga"] else '<span class="noga">Reference model</span>'
+        extra = ""
+        if sector_dir in SITE_DIAGRAM:
+            extra = f'<a class="diagram" href="{SITE_DIAGRAM[sector_dir]}">Interactive diagram</a>'
+        n = len(items)
+        out.append(f'<tbody class="sector">')
+        out.append(f'<tr class="sector-head"><th colspan="3" scope="rowgroup">'
+                   f'<a href="{REPO}/tree/main/{quote(sector_dir)}">{e(r0["sector"])}</a>'
+                   f'{noga}<span class="count">{n} flow{"s" if n != 1 else ""}</span>{extra}</th></tr>')
+        families = []
+        for r in items:
+            if not families or families[-1][0] != r["family"]:
+                families.append((r["family"], []))
+            families[-1][1].append(r)
+        for family, flows in families:
+            for i, r in enumerate(flows):
+                kind = "blob" if os.path.isfile(os.path.join(ROOT, r["path"])) else "tree"
+                link = f"{REPO}/{kind}/main/{quote(r['path'])}"
+                cells = []
+                if i == 0:
+                    cells.append(f'<td class="family" rowspan="{len(flows)}">{e(family)}</td>')
+                cells.append(f'<td class="flow-name"><a href="{link}">{e(r["flow"])}</a></td>')
+                cells.append(f'<td class="state"><span class="status status-{status_key(r["status"])}">{e(r["status"])}</span></td>')
+                cls = ' class="family-start"' if i == 0 else ""
+                out.append(f"<tr{cls}>" + "".join(cells) + "</tr>")
+        out.append("</tbody>")
+    out += ["</table>", "</div>",
+            '<p class="section-note generated">Generated from the sector metadata on every deploy.</p>']
     return "\n".join(out)
 
 
