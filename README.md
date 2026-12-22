@@ -1,4 +1,4 @@
-# trust-flows-e-id
+# Trust flows by sector: the Swiss trust infrastructure in use
 
 Link to the Website [Trust Flow Diagram Repository](https://didas-swiss.github.io/Trust-Flow-Diagram-Repository/)
 
