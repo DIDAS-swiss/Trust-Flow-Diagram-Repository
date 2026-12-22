@@ -36,15 +36,30 @@ scheme:
   name: IFM conditions
   source: https://github.com/DIDAS-swiss/industry-function-graph
   concept_scheme: scheme:ifm-conditions
-  retrieved: 2026-09-14
+  retrieved: 2026-12-22
 
 conditions:
   - id: accreditation-evidence-available
-    title: Accreditation evidence available
+    title: Conformity evidence available
     kind: evidence
     definition: >-
-      Evidence that an organisation meets a published standard can be
-      presented and checked - a quality, conformity or sector accreditation.
+      Evidence that an organisation, product or process fulfils specified
+      requirements can be presented and checked, such as a certificate issued by
+      a certification body or a competent authority (ISO/IEC 17000:2020, 7.6).
+      The accreditation of the certification body (7.7) is a separate fact about
+      that body, resolved through the trust anchor.
+
+  - id: age-evidence-available
+    title: Age evidence available
+    kind: evidence
+    definition: >-
+      Evidence from which a stated age threshold follows can be presented and
+      checked: an age attestation for a threshold at least as strict as the one
+      required, or a credential carrying the date of birth. The relying party
+      checks that the evidence is bound to the person presenting it, is current
+      and meets the assurance the interaction needs. Says nothing about the
+      subject's identity.
+    substantiated_by: eid-credential
 
   - id: due-diligence-evidence-available
     title: Due diligence evidence available
@@ -131,12 +146,12 @@ conditions:
     substantiated_by: secondary-education-certificate
 
   - id: supplier-accreditation-held
-    title: Supplier accreditation held
+    title: Supplier certification held
     kind: evidence
     broader: accreditation-evidence-available
     definition: >-
-      The supplier holds current quality, conformity or sector accreditations
-      in verifiable form.
+      The supplier holds current certificates of conformity, such as ISO 9001 or
+      a GMP certificate, in verifiable form.
     substantiated_by: quality-accreditation-certificate
 
   - id: kyc-attestation-current
@@ -149,14 +164,15 @@ conditions:
     substantiated_by: kyc-currency-attestation
 
   - id: accreditation-verified
-    title: Accreditation verified
+    title: Conformity evidence verified
     kind: fact
     definition: >-
-      The relying party has evaluated presented accreditation evidence and
-      established, under the verification and acceptance policy that applies
-      to the interaction, that the required accreditation is present and
-      current. Checking a signature is one input to that conclusion and does
-      not reach it alone.
+      The relying party has evaluated presented conformity evidence and
+      established, under the verification and acceptance policy that applies to
+      the interaction, that the required certification is present and current
+      and that its issuer is recognised for it (for a certification body,
+      through its accreditation). Checking a signature is one input to that
+      conclusion and does not reach it alone.
 
   - id: age-threshold-established
     title: Age threshold established
@@ -181,8 +197,11 @@ conditions:
     kind: fact
     definition: >-
       The relying party has established that the subject may contract in their
-      own right. Reached from verified attributes rather than from a
-      credential issued for the purpose.
+      own right. Under the Swiss Civil Code this needs majority and capacity of
+      judgement and no restriction by an adult protection measure (ZGB Art. 13,
+      14, 16, 17, 19d). A verified date of birth establishes majority only; the
+      relying party checks the other elements in its own context. Not attested
+      by a credential issued for the purpose.
 
   - id: qualification-verified
     title: Qualification verified
@@ -238,4 +257,5 @@ conditions:
     kind: outcome
     definition: >-
       The buying organisation has decided that the supplier is eligible to be
-      contracted.
+      contracted. The decision is the buyer's own, taken on verified conformity
+      evidence and its own criteria; it is not established by the certificate.
