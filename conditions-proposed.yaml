@@ -4,10 +4,13 @@
 # The classification check reports it as a note, not an error, so a flow does
 # not wait for the upstream graph to learn the concept it needs.
 #
-# Each entry is proposed upstream, and `proposed_upstream` links that proposal.
-# When the sync brings the condition into conditions.yaml, the entry here is
-# removed and the families keep the same id. If upstream accepts it under
-# another id, the families switch to that id in the same change.
+# `proposed_upstream` links the proposal made upstream. Leave it out for a new
+# entry: after the merge, the upstream proposals workflow opens the proposal and
+# records the link. When the published graph defines the condition, the same
+# workflow moves it into conditions.yaml and the families keep the same id. If
+# upstream accepts it under another id, the families switch to that id by hand.
+#
+#     python3 scripts/upstream-proposals.py plan
 #
 #     python3 scripts/check-classification.py
 #

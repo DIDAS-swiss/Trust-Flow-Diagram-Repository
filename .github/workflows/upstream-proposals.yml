@@ -1,0 +1,143 @@
+# SPDX-License-Identifier: MIT
+
+# Carries conditions proposed here to industry-function-graph, and back.
+#
+# conditions-proposed.yaml lists conditions a family here needs and the
+# upstream graph does not define yet. This workflow does the mechanical part of
+# the round trip; deciding whether a concept enters the graph stays upstream.
+#
+#   propose  For every entry not yet proposed, opens an issue on
+#            Accelerate-GmbH/industry-function-graph with the entry as a YAML
+#            block, then opens a pull request here that records the link.
+#            Needs the secret UPSTREAM_PROPOSALS_TOKEN, a token allowed to open
+#            issues on that repository. Without it the job reports what it
+#            would propose and stops.
+#   adopt    Once the published graph defines a proposed condition, copies it
+#            into conditions.yaml, removes the proposal and opens a pull
+#            request here. The families keep the same id.
+#
+# Both jobs open pull requests and never push to main, so every change to the
+# vocabulary is reviewed here. Opening them with GITHUB_TOKEN needs "Allow
+# GitHub Actions to create and approve pull requests" in the repository's
+# Actions settings.
+
+name: upstream proposals
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'conditions-proposed.yaml'
+      - 'scripts/upstream-proposals.py'
+      - '.github/workflows/upstream-proposals.yml'
+  schedule:
+    # Daily, after the upstream graph is usually republished.
+    - cron: '41 5 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: upstream-proposals
+  cancel-in-progress: false
+
+jobs:
+  propose:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Install PyYAML
+        run: python3 -m pip install --quiet pyyaml
+
+      - name: Open upstream proposals for new entries
+        env:
+          UPSTREAM_TOKEN: ${{ secrets.UPSTREAM_PROPOSALS_TOKEN }}
+          UPSTREAM_REPO: Accelerate-GmbH/industry-function-graph
+        run: |
+          new=$(python3 scripts/upstream-proposals.py plan --json \
+                | python3 -c 'import json,sys; print(" ".join(r["id"] for r in json.load(sys.stdin) if r["state"]=="new"))')
+          if [ -z "$new" ]; then
+            echo "Every proposed condition is proposed upstream or adopted."
+            exit 0
+          fi
+          if [ -z "$UPSTREAM_TOKEN" ]; then
+            echo "::warning::Not proposed upstream yet: $new. Set the secret UPSTREAM_PROPOSALS_TOKEN to open the proposals automatically."
+            exit 0
+          fi
+          for id in $new; do
+            python3 scripts/upstream-proposals.py issue "$id" > issue.json
+            title=$(python3 -c 'import json; print(json.load(open("issue.json"))["title"])')
+            # Reuse an open proposal with the same title rather than opening a second one.
+            url=$(GH_TOKEN="$UPSTREAM_TOKEN" gh api -X GET search/issues \
+                    -f q="repo:$UPSTREAM_REPO is:issue is:open in:title \"$title\"" \
+                    --jq '.items[0].html_url // empty')
+            if [ -z "$url" ]; then
+              url=$(GH_TOKEN="$UPSTREAM_TOKEN" gh api "repos/$UPSTREAM_REPO/issues" \
+                      --input issue.json --jq .html_url)
+            fi
+            echo "$id -> $url"
+            python3 scripts/upstream-proposals.py link "$id" "$url"
+          done
+          rm -f issue.json
+
+      - name: Open a pull request that records the links
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet -- conditions-proposed.yaml; then exit 0; fi
+          branch=upstream-proposals/links-${{ github.run_id }}
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git commit -am "Record the upstream proposals for the proposed conditions"
+          git push origin "$branch"
+          gh pr create --base main --head "$branch" \
+            --title "Record the upstream proposals for the proposed conditions" \
+            --body "The upstream proposals workflow opened proposals on Accelerate-GmbH/industry-function-graph for the conditions in conditions-proposed.yaml that had none, and records the links here."
+
+  adopt:
+    runs-on: ubuntu-latest
+    needs: propose
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Install PyYAML
+        run: python3 -m pip install --quiet pyyaml
+
+      - name: Copy adopted conditions from the published graph
+        run: |
+          python3 scripts/upstream-proposals.py adopt
+          python3 scripts/check-upstream-sync.py
+          python3 scripts/check-classification.py
+
+      - name: Open a pull request for the adopted conditions
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet -- conditions.yaml conditions-proposed.yaml; then
+            echo "Nothing adopted upstream since the last run."
+            exit 0
+          fi
+          adopted=$(git diff -U0 -- conditions.yaml | sed -n 's/^+  - id: //p' | paste -sd, -)
+          branch=upstream-proposals/adopt-${{ github.run_id }}
+          # An open pull request for the same conditions makes another one noise.
+          if gh pr list --state open --search "Adopt upstream conditions: $adopted in:title" --json number --jq '.[0].number' | grep -q .; then
+            echo "A pull request for $adopted is already open."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git commit -am "Adopt upstream conditions: $adopted"
+          git push origin "$branch"
+          gh pr create --base main --head "$branch" \
+            --title "Adopt upstream conditions: $adopted" \
+            --body "The published industry-function-graph now defines $adopted. This copies the upstream definitions into conditions.yaml and removes the entries from conditions-proposed.yaml. The families keep the same ids. Check the definitions: upstream may have changed them from what was proposed."
