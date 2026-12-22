@@ -16,11 +16,14 @@ families:
     functions:
       primary: regulatory-compliance
       supporting: [identity-proofing, records-management]
-    states:
+    conditions:
       # The presentation is the unlinkable presentation block in basic-flow,
       # which establishes the state this family requires.
       requires: [identity-verified]
-      establishes: [statutory-identification-recorded]
+      # Provides statutory-identification-recorded in the former states scheme. The
+      # upstream conditions catalogue has no such outcome yet, so it is
+      # left out until industry-function-graph defines one.
+      provides: []
     flows:
       - id: hotel-check-in
         title: Hotel check-in

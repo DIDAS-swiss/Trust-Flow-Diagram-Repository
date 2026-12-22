@@ -15,11 +15,14 @@ families:
     functions:
       primary: eligibility-verification
       supporting: [regulatory-compliance]
-    states:
+    conditions:
       # The presentation is the unlinkable presentation block in basic-flow,
       # which establishes the state this family requires.
-      requires: [age-attribute-proven]
-      establishes: [restricted-sale-permitted]
+      requires: [age-threshold-established]
+      # Provides restricted-sale-permitted in the former states scheme. The
+      # upstream conditions catalogue has no such outcome yet, so it is
+      # left out until industry-function-graph defines one.
+      provides: []
     flows:
       - id: coop-beer-sale
         title: Coop beer sale
@@ -39,9 +42,12 @@ families:
     functions:
       primary: eligibility-verification
       supporting: [regulatory-compliance]
-    states:
+    conditions:
       requires: []
-      establishes: [restricted-sale-permitted]
+      # Provides restricted-sale-permitted in the former states scheme. The
+      # upstream conditions catalogue has no such outcome yet, so it is
+      # left out until industry-function-graph defines one.
+      provides: []
     flows:
       - id: tobacco-pos-a-eid-at-the-till
         title: "Point of sale A: e-ID at the till"
