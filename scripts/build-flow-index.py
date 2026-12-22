@@ -3,7 +3,7 @@
 """Builds the flow index on the homepage from the sector.yaml files.
 
 The README and the landing page (index.html) list every flow in one table:
-sector with its NOGA division, use case family, flow and status. The table is
+sector with its NOGA division, use case family, flow, stage and implementation. The table is
 generated, so a flow added to a sector.yaml appears on both pages without
 anyone editing them. The generated part sits between two markers:
 
@@ -29,10 +29,9 @@ import yaml
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REPO = "https://github.com/DIDAS-swiss/Trust-Flow-Diagram-Repository"
 START, END = "<!-- flow-index:start -->", "<!-- flow-index:end -->"
-STATUS = {
-    "draft": "Draft", "specified": "Specified", "roadmap": "Roadmap", "partial": "Partial",
-    "implemented": "Implemented", "in-progress": "In progress", "stable": "Stable",
-}
+STAGES = {"draft": "Draft", "reviewed": "Reviewed", "reference": "Reference", "deprecated": "Deprecated"}
+IMPLEMENTATION = {"none": "None", "design": "Design", "prototype": "Prototype",
+                  "pilot": "Pilot", "production": "Production"}
 # Sectors with an interactive LikeC4 diagram on the published site.
 SITE_DIAGRAM = {"basic-flow": "basic-flow/", "health": "health/"}
 
@@ -104,7 +103,8 @@ def load():
                     "noga_title": noga.get("division_title", ""),
                     "family": fam.get("title", fam["id"]),
                     "flow": flow.get("title", flow["id"]),
-                    "status": STATUS.get(flow.get("status") or fam.get("status"), flow.get("status") or fam.get("status") or ""),
+                    "stage": flow.get("stage") or "",
+                    "implementation": flow.get("implementation") or "",
                     "path": os.path.relpath(locate(sector_dir, fam, flow, ids), ROOT),
                 })
     return rows
@@ -115,27 +115,21 @@ def quote(path):
 
 
 def markdown(rows):
-    out = ["| Sector | NOGA | Use case family | Flow | Status |", "| --- | --- | --- | --- | --- |"]
+    out = ["| Sector | NOGA | Use case family | Flow | Stage | Implementation |", "| --- | --- | --- | --- | --- | --- |"]
     last = None
     for r in rows:
         first = (r["sector"], r["family"]) != last
         sector = f"[{r['sector']}](./{quote(r['sector_dir'])})" if first else ""
         noga = (r["noga"] or "Reference") if first else ""
         family = r["family"] if first else ""
-        out.append(f"| {sector} | {noga} | {family} | [{r['flow']}](./{quote(r['path'])}) | {r['status']} |")
+        out.append(f"| {sector} | {noga} | {family} | [{r['flow']}](./{quote(r['path'])}) | {STAGES.get(r['stage'], r['stage'])} | {IMPLEMENTATION.get(r['implementation'], r['implementation'])} |")
         last = (r["sector"], r["family"])
+    out.append("")
+    out.append("Stage and implementation are defined in [GOVERNANCE.md](./GOVERNANCE.md).")
     out.append("")
     out.append(f"{len(rows)} flows. Generated from the `sector.yaml` files by "
                "`scripts/build-flow-index.py`; do not edit the table by hand.")
     return "\n".join(out)
-
-
-def status_key(label):
-    """CSS class for a status label: the vocabulary key, e.g. in-progress."""
-    for key, value in STATUS.items():
-        if value == label:
-            return key
-    return "unknown"
 
 
 def html_table(rows):
@@ -147,7 +141,7 @@ def html_table(rows):
     e = html.escape
     counts = {}
     for r in rows:
-        counts[r["status"]] = counts.get(r["status"], 0) + 1
+        counts[r["stage"]] = counts.get(r["stage"], 0) + 1
     sectors = []
     for r in rows:
         if not sectors or sectors[-1][0] != r["sector_dir"]:
@@ -158,12 +152,12 @@ def html_table(rows):
            f'<span class="flow-total"><strong>{len(rows)}</strong> flows in '
            f'<strong>{len(sectors)}</strong> sectors</span>',
            '<span class="flow-legend">']
-    for key, label in STATUS.items():
-        if label in counts:
-            out.append(f'<span class="status status-{key}">{e(label)} {counts[label]}</span>')
+    for key, label in STAGES.items():
+        if key in counts:
+            out.append(f'<span class="status stage-{key}">{e(label)} {counts[key]}</span>')
     out += ['</span>', '</div>', '<div class="flow-index">', '<table>',
             '<thead><tr><th scope="col">Use case family</th><th scope="col">Flow</th>'
-            '<th scope="col">Status</th></tr></thead>']
+            '<th scope="col">Stage</th><th scope="col">Implementation</th></tr></thead>']
     for sector_dir, items in sectors:
         r0 = items[0]
         noga = (f'<span class="noga" title="NOGA 2025 division {e(str(r0["noga"]))}: {e(r0["noga_title"])}">'
@@ -173,7 +167,7 @@ def html_table(rows):
             extra = f'<a class="diagram" href="{SITE_DIAGRAM[sector_dir]}">Interactive diagram</a>'
         n = len(items)
         out.append(f'<tbody class="sector">')
-        out.append(f'<tr class="sector-head"><th colspan="3" scope="rowgroup">'
+        out.append(f'<tr class="sector-head"><th colspan="4" scope="rowgroup">'
                    f'<a href="{REPO}/tree/main/{quote(sector_dir)}">{e(r0["sector"])}</a>'
                    f'{noga}<span class="count">{n} flow{"s" if n != 1 else ""}</span>{extra}</th></tr>')
         families = []
@@ -189,12 +183,14 @@ def html_table(rows):
                 if i == 0:
                     cells.append(f'<td class="family" rowspan="{len(flows)}">{e(family)}</td>')
                 cells.append(f'<td class="flow-name"><a href="{link}">{e(r["flow"])}</a></td>')
-                cells.append(f'<td class="state"><span class="status status-{status_key(r["status"])}">{e(r["status"])}</span></td>')
+                cells.append(f'<td class="state"><span class="status stage-{e(r["stage"])}">{e(STAGES.get(r["stage"], r["stage"]))}</span></td>')
+                cells.append(f'<td class="state impl"><span class="status impl-{e(r["implementation"])}">{e(IMPLEMENTATION.get(r["implementation"], r["implementation"]))}</span></td>')
                 cls = ' class="family-start"' if i == 0 else ""
                 out.append(f"<tr{cls}>" + "".join(cells) + "</tr>")
         out.append("</tbody>")
     out += ["</table>", "</div>",
-            '<p class="section-note generated">Generated from the sector metadata on every deploy.</p>']
+            '<p class="section-note generated">Generated from the sector metadata on every deploy. '
+            f'<a href="{REPO}/blob/main/GOVERNANCE.md">Stages and implementation status</a> are defined in the governance.</p>']
     return "\n".join(out)
 
 

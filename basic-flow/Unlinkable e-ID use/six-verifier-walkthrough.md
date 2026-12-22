@@ -12,7 +12,8 @@ built_from:
   - retail/cigarette-vending-machine
   - telecommunications/sim-registration
 data_mode: discrete
-status: specified
+stage: draft
+implementation: none
 actors:
   - holder            # guest with the e-ID in the swiyu wallet
   - issuer            # fedpol

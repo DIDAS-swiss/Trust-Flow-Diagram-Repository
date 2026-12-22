@@ -10,7 +10,6 @@ families:
   - id: kyc-credential
     title: KYC credential
     directory: KYC Credential
-    status: in-progress
     value_stream: order-to-cash
     conditions:
       # The broad condition, not `eid-held`. Upstream states the rule on its own
@@ -25,14 +24,19 @@ families:
     flows:
       - id: kyc-onboarding
         title: Online onboarding and KYC credential issuance
+        stage: draft
+        implementation: none
       - id: kyc-sharing
         title: KYC credential sharing
+        stage: draft
+        implementation: none
       - id: re-kyc
         title: Re-KYC periodic reevaluation
+        stage: draft
+        implementation: none
   - id: re-identification-forgotten-password
     title: Re-identification after a forgotten password
     directory: Re-Identification After Forgotten Password
-    status: in-progress
     conditions:
       requires: [customer-relationship-open, identity-evidence-available]
       provides: [access-granted]
@@ -42,10 +46,11 @@ families:
     flows:
       - id: online-banking-reidentification
         title: Online banking re-identification
+        stage: draft
+        implementation: none
   - id: re-identification-age-of-majority
     title: Re-identification at the age of majority
     directory: Re-Identification at Age of Majority
-    status: in-progress
     conditions:
       requires: [customer-relationship-open, identity-evidence-available]
       provides: [legal-capacity-established]
@@ -55,3 +60,5 @@ families:
     flows:
       - id: qes-18
         title: QES for 18-year-old re-identification
+        stage: draft
+        implementation: none

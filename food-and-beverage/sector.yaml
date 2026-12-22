@@ -10,7 +10,6 @@ families:
   # One family so far, so the flows sit directly under the sector directory.
   - id: venue-entry
     title: Venue entry
-    status: draft
     functions:
       primary: eligibility-verification
       supporting: [access-management]
@@ -22,4 +21,5 @@ families:
     flows:
       - id: nightclub-entry
         title: Nightclub entry
-        status: specified
+        stage: draft
+        implementation: none

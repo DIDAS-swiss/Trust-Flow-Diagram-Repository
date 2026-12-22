@@ -7,7 +7,8 @@ composition: composed
 built_from:
   - basic-flow/unlinkable-presentation
 data_mode: discrete
-status: specified
+stage: draft
+implementation: none
 requested_claims: name, first names, date of birth, nationality
 preconditions:
   - identity-verified

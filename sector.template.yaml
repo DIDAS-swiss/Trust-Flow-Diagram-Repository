@@ -39,7 +39,6 @@ families:
     # directory: Example Family
     #   Only when the family has its own subdirectory. A sector with one family
     #   may keep its flows directly under the sector directory.
-    status: draft            # draft | specified | in-progress | stable
     functions:
       # What kind of work this family is, independent of the sector. One
       # primary - the thing the family exists to do - and any number of
@@ -60,6 +59,7 @@ families:
     flows:
       - id: F-01             # or a slug, as long as it is unique in the sector
         title: What this flow shows
-        status: draft        # draft | specified | roadmap | partial | implemented | in-progress | stable
+        stage: draft         # draft | reviewed | reference | deprecated (GOVERNANCE.md)
+        implementation: none # none | design | prototype | pilot | production
         # diagram: diagrams/F-01-example.png
         #   Optional. Checked for existence if given.

@@ -391,7 +391,6 @@ noga:
 families:
   - id: immunization
     title: Immunization and vaccination records
-    status: in-progress
     functions:
       primary: service-delivery
       supporting: [identity-proofing, records-management]
@@ -407,7 +406,7 @@ families:
 | `noga` | The classification entry, with the scheme version that was read |
 | `families[]` | Use-case families, each with its flows |
 | `functions` | What kind of work the family is: one `primary`, any number of `supporting` |
-| `status` | Where the work has got to. The vocabulary is below |
+| `stage`, `implementation` | Per flow: how far the document and an implementation have got. See below |
 
 Kept deliberately small. A schema nobody fills in is worse than a convention
 nobody wrote down.
@@ -435,15 +434,17 @@ version lives there.
    a `functions` block — `--functions <search>` prints one ready to paste. If it
    joins an existing family and does something materially different, that is a
    sign it is a new family.
-4. **What state is it in?** Pick a status from the vocabulary below and be
-   honest. `roadmap` is a useful answer.
+4. **How far has it got?** A new flow is `stage: draft`. Its `implementation`
+   is `none` unless there is a design, prototype, pilot or production system to
+   link. See below.
 
 Then add four lines to `<sector>/sector.yaml` and run the check:
 
 ```yaml
       - id: F-12
         title: What this flow shows
-        status: roadmap
+        stage: draft
+        implementation: none
         diagram: diagrams/F-12-example.png   # optional
 ```
 
@@ -480,18 +481,20 @@ If two contributors reach for the same sector under different names, the
 division number settles it: one division, one directory. The check enforces
 that.
 
-## Status vocabulary
+## Stage and implementation
 
-Families and flows move at different speeds, so they use different words.
+Each flow carries two fields, decided in [GOVERNANCE.md](GOVERNANCE.md) (D1 to
+D4). Families carry neither; they are read from their flows.
 
-| Level | Allowed values |
-| --- | --- |
-| Family | `draft`, `specified`, `in-progress`, `stable` |
-| Flow | `draft`, `specified`, `roadmap`, `partial`, `implemented`, `in-progress`, `stable` |
+| Field | Values | Says |
+| --- | --- | --- |
+| `stage` | `draft`, `reviewed`, `reference`, `deprecated` | How far the flow document has got, and who approved it |
+| `implementation` | `none`, `design`, `prototype`, `pilot`, `production` | How far an implementation has got, with a link as evidence |
 
-A flow is `partial` when the happy path exists and named gaps do not. It is
-`roadmap` when it is specified deliberately and built deliberately later. The
-difference matters to a reader deciding whether to depend on it.
+The criteria and approver for each stage are in
+[GOVERNANCE.md](GOVERNANCE.md#document-stages). A stage changes in a pull
+request of its own. The implementation values are the evidence status of the
+use-case repository, so the same word means the same thing in both.
 
 ## What the check enforces
 
@@ -509,7 +512,7 @@ It fails on:
 - a malformed row in `noga-2025.yaml` itself: a division that is not two digits,
   listed twice, untitled, or filed under a section letter that does not exist
 - two sectors claiming the same division
-- a family or flow status outside the vocabulary above
+- a flow without `stage` or `implementation`, a value outside those vocabularies, or a family that still carries `status`
 - a duplicate flow id inside one sector
 - a `functions` block that is malformed, has no `primary`, names a function that
   is not in [`functions.yaml`](functions.yaml), or lists the same function as

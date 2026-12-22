@@ -30,45 +30,47 @@ The other flows abstract some of these steps; `basic-flow` shows what happens
 inside them.
 
 <!-- flow-index:start -->
-| Sector | NOGA | Use case family | Flow | Status |
-| --- | --- | --- | --- | --- |
-| [Basic flow](./basic-flow) | Reference | The trust infrastructure itself | [Registration and trust setup](./basic-flow) | Stable |
-|  |  |  | [Credential issuance](./basic-flow) | Stable |
-|  |  |  | [Credential verification](./basic-flow) | Stable |
-| [Basic flow](./basic-flow) | Reference | Unlinkable presentation of the e-ID | [Unlinkable presentation of the e-ID](./basic-flow/Unlinkable%20e-ID%20use/unlinkable-presentation.md) | Specified |
-|  |  |  | [Unlinkable e-ID use at a nightclub, hotel, Coop, vending machine, adult website and Swisscom](./basic-flow/Unlinkable%20e-ID%20use/six-verifier-walkthrough.md) | Specified |
-| [Retail](./retail) | 47 | Age-restricted sale | [Coop beer sale](./retail/coop-beer-sale.md) | Specified |
-|  |  |  | [Cigarette vending machine](./retail/cigarette-vending-machine.md) | Specified |
-| [Retail](./retail) | 47 | Tobacco age verification | [Point of sale A: e-ID at the till](./retail/Tobacco%20age%20verification/pos-a-eid-at-the-till.md) | Draft |
-|  |  |  | [Point of sale B: private age credential at the till](./retail/Tobacco%20age%20verification/pos-b-private-age-credential-at-the-till.md) | Draft |
-|  |  |  | [Vending machine A: e-ID at the vending machine](./retail/Tobacco%20age%20verification/vm-a-eid-at-the-vending-machine.md) | Draft |
-|  |  |  | [Vending machine B: private age credential at the vending machine](./retail/Tobacco%20age%20verification/vm-b-private-age-credential-at-the-vending-machine.md) | Draft |
-|  |  |  | [Vending machine C: e-ID at the bar via Check-App, then a token](./retail/Tobacco%20age%20verification/vm-c-eid-at-the-bar-then-token.md) | Draft |
-|  |  |  | [Online A: e-ID in the online shop](./retail/Tobacco%20age%20verification/online-a-eid-in-the-online-shop.md) | Draft |
-|  |  |  | [Online B: private age credential in the online shop](./retail/Tobacco%20age%20verification/online-b-private-age-credential-in-the-online-shop.md) | Draft |
-|  |  |  | [Online C (proposal): customer card and age credential combined](./retail/Tobacco%20age%20verification/online-c-customer-card-and-age-credential.md) | Draft |
-| [Accommodation](./accommodation) | 55 | Guest registration | [Hotel check-in](./accommodation/hotel-check-in.md) | Specified |
-| [Food and beverage](./food-and-beverage) | 56 | Venue entry | [Nightclub entry](./food-and-beverage/nightclub-entry.md) | Specified |
-| [Telecommunications](./telecommunications) | 61 | Subscriber identification | [SIM registration](./telecommunications/sim-registration.md) | Specified |
-| [Banking](./banking) | 64 | KYC credential | [Online onboarding and KYC credential issuance](./banking/KYC%20Credential/Online%20Onboarding%20%26%20KYC%20Credential%20Issuance.svg) | In progress |
-|  |  |  | [KYC credential sharing](./banking/KYC%20Credential/KYC%20Credential%20Sharing.svg) | In progress |
-|  |  |  | [Re-KYC periodic reevaluation](./banking/KYC%20Credential/Re-KYC%20Periodic%20Reevaluation.svg) | In progress |
-| [Banking](./banking) | 64 | Re-identification after a forgotten password | [Online banking re-identification](./banking/Re-Identification%20After%20Forgotten%20Password/Online%20Banking%20Reidentification%20V1%20-%20Online%20Banking%20Reidentification.svg) | In progress |
-| [Banking](./banking) | 64 | Re-identification at the age of majority | [QES for 18-year-old re-identification](./banking/Re-Identification%20at%20Age%20of%20Majority/QES%20for%2018%20year%20old%20re-identification.svg) | In progress |
-| [Education](./education) | 85 | Certificates and enrolment | [High school certificate issuance](./education/High%20school%20Certificate%20Issuance.svg) | In progress |
-|  |  |  | [University immatriculation](./education/University%20immatriculation.svg) | In progress |
-|  |  |  | [Issuing a Matura credential without the e-ID (DIDAS proposal)](./education/Matura%20credential%20issuance%20without%20e-ID.md) | Draft |
-| [Health](./health) | 86 | Immunization and vaccination records | [Becoming an actor in the health trust domain](./health/flows/F-01-actor-onboarding.md) | Draft |
-|  |  |  | [Recording an administered dose](./health/flows/F-02-immunization-issuance.md) | Draft |
-|  |  |  | [Presenting vaccination evidence with minimal disclosure](./health/flows/F-03-immunization-minimal-disclosure.md) | Draft |
-|  |  |  | [Check-in at the practice](./health/flows/F-04-practice-check-in.md) | Draft |
-|  |  |  | [Prescription and its redemption](./health/flows/F-05-prescription-redemption.md) | Draft |
-|  |  |  | [Correction, suspension and revocation](./health/flows/F-06-lifecycle-and-correction.md) | Draft |
-|  |  |  | [Projecting a presented credential into FHIR and openEHR](./health/flows/F-07-model-projection.md) | Draft |
-|  |  |  | [Assembling an International Patient Summary from held credentials](./health/flows/F-08-patient-summary.md) | Draft |
-|  |  |  | [Secondary use under revocable research consent](./health/flows/F-09-secondary-use.md) | Draft |
-|  |  |  | [Wearables and continuous data](./health/flows/F-10-continuous-data.md) | Draft |
-| [Health](./health) | 86 | Population health statistics | [Answering the national coverage survey](./health/flows/F-11-coverage-survey.md) | Draft |
+| Sector | NOGA | Use case family | Flow | Stage | Implementation |
+| --- | --- | --- | --- | --- | --- |
+| [Basic flow](./basic-flow) | Reference | The trust infrastructure itself | [Registration and trust setup](./basic-flow) | Draft | None |
+|  |  |  | [Credential issuance](./basic-flow) | Draft | None |
+|  |  |  | [Credential verification](./basic-flow) | Draft | None |
+| [Basic flow](./basic-flow) | Reference | Unlinkable presentation of the e-ID | [Unlinkable presentation of the e-ID](./basic-flow/Unlinkable%20e-ID%20use/unlinkable-presentation.md) | Draft | None |
+|  |  |  | [Unlinkable e-ID use at a nightclub, hotel, Coop, vending machine, adult website and Swisscom](./basic-flow/Unlinkable%20e-ID%20use/six-verifier-walkthrough.md) | Draft | None |
+| [Retail](./retail) | 47 | Age-restricted sale | [Coop beer sale](./retail/coop-beer-sale.md) | Draft | None |
+|  |  |  | [Cigarette vending machine](./retail/cigarette-vending-machine.md) | Draft | None |
+| [Retail](./retail) | 47 | Tobacco age verification | [Point of sale A: e-ID at the till](./retail/Tobacco%20age%20verification/pos-a-eid-at-the-till.md) | Draft | None |
+|  |  |  | [Point of sale B: private age credential at the till](./retail/Tobacco%20age%20verification/pos-b-private-age-credential-at-the-till.md) | Draft | None |
+|  |  |  | [Vending machine A: e-ID at the vending machine](./retail/Tobacco%20age%20verification/vm-a-eid-at-the-vending-machine.md) | Draft | None |
+|  |  |  | [Vending machine B: private age credential at the vending machine](./retail/Tobacco%20age%20verification/vm-b-private-age-credential-at-the-vending-machine.md) | Draft | None |
+|  |  |  | [Vending machine C: e-ID at the bar via Check-App, then a token](./retail/Tobacco%20age%20verification/vm-c-eid-at-the-bar-then-token.md) | Draft | None |
+|  |  |  | [Online A: e-ID in the online shop](./retail/Tobacco%20age%20verification/online-a-eid-in-the-online-shop.md) | Draft | None |
+|  |  |  | [Online B: private age credential in the online shop](./retail/Tobacco%20age%20verification/online-b-private-age-credential-in-the-online-shop.md) | Draft | None |
+|  |  |  | [Online C (proposal): customer card and age credential combined](./retail/Tobacco%20age%20verification/online-c-customer-card-and-age-credential.md) | Draft | None |
+| [Accommodation](./accommodation) | 55 | Guest registration | [Hotel check-in](./accommodation/hotel-check-in.md) | Draft | None |
+| [Food and beverage](./food-and-beverage) | 56 | Venue entry | [Nightclub entry](./food-and-beverage/nightclub-entry.md) | Draft | None |
+| [Telecommunications](./telecommunications) | 61 | Subscriber identification | [SIM registration](./telecommunications/sim-registration.md) | Draft | None |
+| [Banking](./banking) | 64 | KYC credential | [Online onboarding and KYC credential issuance](./banking/KYC%20Credential/Online%20Onboarding%20%26%20KYC%20Credential%20Issuance.svg) | Draft | None |
+|  |  |  | [KYC credential sharing](./banking/KYC%20Credential/KYC%20Credential%20Sharing.svg) | Draft | None |
+|  |  |  | [Re-KYC periodic reevaluation](./banking/KYC%20Credential/Re-KYC%20Periodic%20Reevaluation.svg) | Draft | None |
+| [Banking](./banking) | 64 | Re-identification after a forgotten password | [Online banking re-identification](./banking/Re-Identification%20After%20Forgotten%20Password/Online%20Banking%20Reidentification%20V1%20-%20Online%20Banking%20Reidentification.svg) | Draft | None |
+| [Banking](./banking) | 64 | Re-identification at the age of majority | [QES for 18-year-old re-identification](./banking/Re-Identification%20at%20Age%20of%20Majority/QES%20for%2018%20year%20old%20re-identification.svg) | Draft | None |
+| [Education](./education) | 85 | Certificates and enrolment | [High school certificate issuance](./education/High%20school%20Certificate%20Issuance.svg) | Draft | None |
+|  |  |  | [University immatriculation](./education/University%20immatriculation.svg) | Draft | None |
+|  |  |  | [Issuing a Matura credential without the e-ID (DIDAS proposal)](./education/Matura%20credential%20issuance%20without%20e-ID.md) | Draft | None |
+| [Health](./health) | 86 | Immunization and vaccination records | [Becoming an actor in the health trust domain](./health/flows/F-01-actor-onboarding.md) | Draft | Prototype |
+|  |  |  | [Recording an administered dose](./health/flows/F-02-immunization-issuance.md) | Draft | Prototype |
+|  |  |  | [Presenting vaccination evidence with minimal disclosure](./health/flows/F-03-immunization-minimal-disclosure.md) | Draft | Prototype |
+|  |  |  | [Check-in at the practice](./health/flows/F-04-practice-check-in.md) | Draft | Prototype |
+|  |  |  | [Prescription and its redemption](./health/flows/F-05-prescription-redemption.md) | Draft | Prototype |
+|  |  |  | [Correction, suspension and revocation](./health/flows/F-06-lifecycle-and-correction.md) | Draft | Prototype |
+|  |  |  | [Projecting a presented credential into FHIR and openEHR](./health/flows/F-07-model-projection.md) | Draft | Prototype |
+|  |  |  | [Assembling an International Patient Summary from held credentials](./health/flows/F-08-patient-summary.md) | Draft | None |
+|  |  |  | [Secondary use under revocable research consent](./health/flows/F-09-secondary-use.md) | Draft | None |
+|  |  |  | [Wearables and continuous data](./health/flows/F-10-continuous-data.md) | Draft | None |
+| [Health](./health) | 86 | Population health statistics | [Answering the national coverage survey](./health/flows/F-11-coverage-survey.md) | Draft | None |
+
+Stage and implementation are defined in [GOVERNANCE.md](./GOVERNANCE.md).
 
 37 flows. Generated from the `sector.yaml` files by `scripts/build-flow-index.py`; do not edit the table by hand.
 <!-- flow-index:end -->
