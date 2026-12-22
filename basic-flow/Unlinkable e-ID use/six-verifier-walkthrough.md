@@ -28,7 +28,7 @@ protocols:
 preconditions:
   - eid-held
 produces:
-  - age-attribute-proven      # nightclub, Coop, vending machine, adult website
+  - age-threshold-established      # nightclub, Coop, vending machine, adult website
   - identity-verified         # hotel, Swisscom
 use_cases:
   - https://github.com/DIDAS-swiss/use-case-repository/issues/4    # nightclub, Coop
@@ -54,14 +54,14 @@ belongs to the sector flow.
 
 | Step | Sector flow | Sector (NOGA 2025) | Requires | Establishes |
 | --- | --- | --- | --- | --- |
-| 2 | [Nightclub entry](../../food-and-beverage/nightclub-entry.md) | Food and beverage service activities (56) | `age-attribute-proven` | `access-granted` |
+| 2 | [Nightclub entry](../../food-and-beverage/nightclub-entry.md) | Food and beverage service activities (56) | `age-threshold-established` | `access-granted` |
 | 3 | [Hotel check-in](../../accommodation/hotel-check-in.md) | Accommodation (55) | `identity-verified` | `statutory-identification-recorded` |
-| 4 | [Coop beer sale](../../retail/coop-beer-sale.md) | Retail trade (47) | `age-attribute-proven` | `restricted-sale-permitted` |
-| 5 | [Cigarette vending machine](../../retail/cigarette-vending-machine.md) | Retail trade (47) | `age-attribute-proven` | `restricted-sale-permitted` |
-| 6 | Adult website, see open point below | Not classified | `age-attribute-proven` | none |
+| 4 | [Coop beer sale](../../retail/coop-beer-sale.md) | Retail trade (47) | `age-threshold-established` | `restricted-sale-permitted` |
+| 5 | [Cigarette vending machine](../../retail/cigarette-vending-machine.md) | Retail trade (47) | `age-threshold-established` | `restricted-sale-permitted` |
+| 6 | Adult website, see open point below | Not classified | `age-threshold-established` | none |
 | 7 | [SIM registration](../../telecommunications/sim-registration.md) | Telecommunication (61) | `identity-verified` | `statutory-identification-recorded` |
 
-The block establishes `age-attribute-proven` or `identity-verified`, and each
+The block establishes `age-threshold-established` or `identity-verified`, and each
 sector flow requires one of them, so `scripts/check-classification.py` derives
 the chain from the state interfaces instead of it being drawn by hand.
 

@@ -16,11 +16,19 @@ families:
     functions:
       primary: relationship-onboarding
       supporting: [identity-proofing, regulatory-compliance, records-management]
-    states:
+    conditions:
       # The presentation is the unlinkable presentation block in basic-flow,
-      # which establishes the state this family requires.
+      # which provides the condition this family requires.
       requires: [identity-verified]
-      establishes: [statutory-identification-recorded]
+      # Registration activates the subscription and gives the subscriber
+      # access to the network, which is upstream's access-granted. It also
+      # opens a contract, but customer-relationship-open is not scoped to an
+      # organisation, so providing it would let this family appear to supply
+      # the relationship the banking families require. The identification
+      # record the provider must keep has no upstream condition yet; it was
+      # the local state statutory-identification-recorded. Adding one is
+      # upstream work in industry-function-graph, as for the health sector.
+      provides: [access-granted]
     flows:
       - id: sim-registration
         title: SIM registration

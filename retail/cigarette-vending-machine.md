@@ -10,7 +10,7 @@ data_mode: discrete
 status: specified
 requested_claims: age_over_18
 preconditions:
-  - age-attribute-proven
+  - age-threshold-established
 produces:
   - restricted-sale-permitted
 use_cases:
@@ -44,7 +44,7 @@ sequenceDiagram
 
 | | State |
 | --- | --- |
-| Requires | `age-attribute-proven`, established by the unlinkable presentation block |
+| Requires | `age-threshold-established`, established by the unlinkable presentation block |
 | Establishes | `restricted-sale-permitted` |
 
 ## Legal basis

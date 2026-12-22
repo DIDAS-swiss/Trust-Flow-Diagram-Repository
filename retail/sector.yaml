@@ -15,11 +15,17 @@ families:
     functions:
       primary: eligibility-verification
       supporting: [regulatory-compliance]
-    states:
+    conditions:
       # The presentation is the unlinkable presentation block in basic-flow,
-      # which establishes the state this family requires.
-      requires: [age-attribute-proven]
-      establishes: [restricted-sale-permitted]
+      # which provides the condition this family requires.
+      requires: [age-threshold-established]
+      # Interim choice, to be revisited: the completed sale releases the
+      # restricted product to the customer, and access-granted is the nearest
+      # upstream condition. The permission to complete an age-restricted sale
+      # has no upstream condition yet; it was the local state
+      # restricted-sale-permitted. Adding one is upstream work in
+      # industry-function-graph, as for the health sector's outputs.
+      provides: [access-granted]
     flows:
       - id: coop-beer-sale
         title: Coop beer sale
@@ -39,9 +45,15 @@ families:
     functions:
       primary: eligibility-verification
       supporting: [regulatory-compliance]
-    states:
+    conditions:
       requires: []
-      establishes: [restricted-sale-permitted]
+      # These flows establish the customer's age themselves, at the till,
+      # online or at the machine, which is the fact upstream's
+      # age-threshold-verification provides. The permission to sell has no
+      # upstream condition yet; it was the local state
+      # restricted-sale-permitted. Adding one is upstream work in
+      # industry-function-graph.
+      provides: [age-threshold-established]
     flows:
       - id: tobacco-pos-a-eid-at-the-till
         title: "Point of sale A: e-ID at the till"
