@@ -20,10 +20,9 @@ families:
       # The presentation is the unlinkable presentation block in basic-flow,
       # which establishes the state this family requires.
       requires: [identity-verified]
-      # Provides statutory-identification-recorded in the former states scheme. The
-      # upstream conditions catalogue has no such outcome yet, so it is
-      # left out until industry-function-graph defines one.
-      provides: []
+      # statutory-identification-recorded: proposed upstream, see
+      # conditions-proposed.yaml.
+      provides: [statutory-identification-recorded]
     flows:
       - id: sim-registration
         title: SIM registration

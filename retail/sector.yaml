@@ -19,10 +19,9 @@ families:
       # The presentation is the unlinkable presentation block in basic-flow,
       # which establishes the state this family requires.
       requires: [age-threshold-established]
-      # Provides restricted-sale-permitted in the former states scheme. The
-      # upstream conditions catalogue has no such outcome yet, so it is
-      # left out until industry-function-graph defines one.
-      provides: []
+      # restricted-sale-permitted: proposed upstream, see
+      # conditions-proposed.yaml.
+      provides: [restricted-sale-permitted]
     flows:
       - id: coop-beer-sale
         title: Coop beer sale
@@ -44,10 +43,9 @@ families:
       supporting: [regulatory-compliance]
     conditions:
       requires: []
-      # Provides restricted-sale-permitted in the former states scheme. The
-      # upstream conditions catalogue has no such outcome yet, so it is
-      # left out until industry-function-graph defines one.
-      provides: []
+      # restricted-sale-permitted: proposed upstream, see
+      # conditions-proposed.yaml.
+      provides: [restricted-sale-permitted]
     flows:
       - id: tobacco-pos-a-eid-at-the-till
         title: "Point of sale A: e-ID at the till"

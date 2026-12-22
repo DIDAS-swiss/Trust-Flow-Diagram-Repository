@@ -325,6 +325,21 @@ contributor's fault. Disagreeing with it is a failure.
 To change a shared vocabulary: change it upstream first, then sync the copy
 here in a pull request that says so.
 
+### Conditions that upstream does not have yet
+
+A new flow can need a condition the upstream graph does not define. It does not
+wait for the graph: the condition goes into `conditions-proposed.yaml`, with
+the same fields as `conditions.yaml`, a link to the proposal made upstream in
+`proposed_upstream`, and the families that use it in `needed_by`. A family may
+then require or provide it, and the classification check reports this as a
+note with the link rather than as an error. `check-upstream-sync.py` compares
+only `conditions.yaml`, so a proposed entry does not count as drift.
+
+When the sync brings the condition into `conditions.yaml`, the check notes that
+the proposed entry is now upstream; remove it, and the families keep the same
+id. If upstream accepts the concept under another id, the families switch to
+that id in the same pull request.
+
 ### What is deliberately not here
 
 `industry-function-graph` also records value drivers, transformation modes,
