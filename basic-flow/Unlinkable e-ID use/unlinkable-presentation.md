@@ -114,8 +114,8 @@ text, [BBl 2025 20](https://www.fedlex.admin.ch/eli/fga/2025/20/de).
 | In-person alternative | Whoever accepts the e-ID must also accept an identity document under Art. 14 when the holder appears in person | BGEID [Art. 25](https://www.fedlex.admin.ch/eli/fga/2025/20/de#art_25) |
 
 The status of the BGEID was checked on Fedlex and in the Federal Council's
-releases on 2026-12-22. The other legal texts were read on Fedlex on 2026-11-11,
-for the BGEID in the referendum text. Sector-specific legal bases are in the sector flows.
+releases on 2026-12-22. The other legal texts were read on Fedlex on 2026-11-11
+and re-checked on 2026-12-22, for the BGEID in the referendum text. Sector-specific legal bases are in the sector flows.
 
 ## Open points
 

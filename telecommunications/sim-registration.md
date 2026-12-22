@@ -55,9 +55,9 @@ sequenceDiagram
 | Retention | Subscriber data for the duration of the customer relationship and 6 months after it ends | BÜPF [Art. 21 para. 2](https://www.fedlex.admin.ch/eli/cc/2018/31/de#art_21), VÜPF Art. 21 para. 4 |
 | In-person alternative | Whoever accepts the e-ID must also accept an identity document when the holder appears in person | BGEID [Art. 25](https://www.fedlex.admin.ch/eli/fga/2025/20/de#art_25), not yet in force |
 
-Read on Fedlex on 2026-11-11 in the version in force on that day, for the
-BGEID in the referendum text. The BGEID is not in force (checked on
-2026-12-22); its status is in the
+Read on Fedlex on 2026-11-11 and re-checked on 2026-12-22 in the version in
+force on that day, for the BGEID in the referendum text. The BGEID is not in
+force; its status is in the
 [unlinkable presentation block](../basic-flow/Unlinkable%20e-ID%20use/unlinkable-presentation.md#governance).
 
 ## Open points

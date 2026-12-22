@@ -125,7 +125,8 @@ proposes. Read on 2026-11-11 at the commits in the links.
 | List of authorised issuers | **Missing**: no body named; in swiyu today, the federal trust statement issuer | DIDAS proposal; swiyu Trust Protocol |
 | Issuer | **Missing**: high school or canton | DIDAS proposal |
 
-MAV read on Fedlex on 2026-11-11 in the version in force on that day.
+MAV read on Fedlex on 2026-11-11 and re-checked on 2026-12-22 in the version
+in force on that day (12 February 2025).
 
 ## Open points
 
