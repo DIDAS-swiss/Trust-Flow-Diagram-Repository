@@ -158,139 +158,56 @@
     <p class="section-note">
       Each flow is filed under a sector and a use case family. Sector names come from
       NOGA 2025, the Federal Statistical Office's classification of economic activities, so the
-      division number beside each label means the same thing here, in an EU register and in a UN
+      division number in the NOGA column means the same thing here, in an EU register and in a UN
       statistical office. <a href="https://github.com/DIDAS-swiss/Trust-Flow-Diagram-Repository/blob/main/CLASSIFICATION.md">How flows are classified →</a>
     </p>
-    <div class="flows">
-
-      <div class="flow">
-        <div class="flow-tag">Reference
-          <span class="flow-noga">Reference model, no division</span>
-        </div>
-        <div class="flow-body">
-          <h3>Basic flow</h3>
-          <p>
-            The trust infrastructure itself, end-to-end: onboarding, issuance, and
-            verification, including the underlying data, protocols, and cryptography.
-            Every other flow below abstracts steps that are spelled out in full here.
-          </p>
-          <ul>
-            <li>Unlinkable presentation of the e-ID: a reusable block the sector flows below build on</li>
-            <li>Walkthrough: one e-ID at a nightclub, hotel, Coop, vending machine, adult website and Swisscom</li>
-          </ul>
-        </div>
-        <div class="flow-link"><a href="basic-flow/">View diagram →</a></div>
-      </div>
-
-      <div class="flow">
-        <div class="flow-tag">Banking
-          <span class="flow-noga" title="NOGA 2025 division 64, Financial service activities, except insurance and pension funding">NOGA 64</span>
-        </div>
-        <div class="flow-body">
-          <h3>KYC &amp; re-identification</h3>
-          <ul>
-            <li>KYC onboarding</li>
-            <li>Re-identification</li>
-            <li>Re-identification of a user onboarded as a minor, now turned 18</li>
-          </ul>
-          <span class="status">In progress</span>
-        </div>
-        <div class="flow-link"><a href="https://github.com/DIDAS-swiss/Trust-Flow-Diagram-Repository/tree/main/banking" target="_blank" rel="noopener">View on GitHub →</a></div>
-      </div>
-
-      <div class="flow">
-        <div class="flow-tag">Health
-          <span class="flow-noga" title="NOGA 2025 division 86, Human health activities">NOGA 86</span>
-        </div>
-        <div class="flow-body">
-          <h3>Vaccination records &amp; consultation</h3>
-          <ul>
-            <li>Recording an administered dose</li>
-            <li>Presenting vaccination evidence with minimal disclosure: four claims of eighteen</li>
-            <li>Check-in against a Beta-ID and an insurance card</li>
-            <li>Prescription and its redemption</li>
-            <li>Correction, suspension and revocation</li>
-            <li>Answering the national vaccination coverage survey</li>
-          </ul>
-          <span class="status">In progress</span>
-        </div>
-        <div class="flow-link"><a href="health/">View diagram →</a></div>
-      </div>
-
-      <div class="flow">
-        <div class="flow-tag">Education
-          <span class="flow-noga" title="NOGA 2025 division 85, Education">NOGA 85</span>
-        </div>
-        <div class="flow-body">
-          <h3>Issuance &amp; onboarding</h3>
-          <ul>
-            <li>Issuance of a Maturitätszeugnis</li>
-            <li>University onboarding using the e-ID and Maturitätszeugnis VC</li>
-            <li>Issuing a Matura credential without the e-ID (DIDAS proposal)</li>
-          </ul>
-          <span class="status">In progress</span>
-        </div>
-        <div class="flow-link"><a href="https://github.com/DIDAS-swiss/Trust-Flow-Diagram-Repository/tree/main/education" target="_blank" rel="noopener">View on GitHub →</a></div>
-      </div>
-
-      <div class="flow">
-        <div class="flow-tag">Retail
-          <span class="flow-noga" title="NOGA 2025 division 47, Retail trade">NOGA 47</span>
-        </div>
-        <div class="flow-body">
-          <h3>Age-restricted sale</h3>
-          <ul>
-            <li>Beer at the Coop checkout: age_over_16 only</li>
-            <li>Cigarette vending machine: age_over_18 only</li>
-          </ul>
-          <span class="status">Draft</span>
-        </div>
-        <div class="flow-link"><a href="https://github.com/DIDAS-swiss/Trust-Flow-Diagram-Repository/tree/main/retail" target="_blank" rel="noopener">View on GitHub →</a></div>
-      </div>
-
-      <div class="flow">
-        <div class="flow-tag">Food and beverage
-          <span class="flow-noga" title="NOGA 2025 division 56, Food and beverage service activities">NOGA 56</span>
-        </div>
-        <div class="flow-body">
-          <h3>Venue entry</h3>
-          <ul>
-            <li>Nightclub entry: age_over_18 only</li>
-          </ul>
-          <span class="status">Draft</span>
-        </div>
-        <div class="flow-link"><a href="https://github.com/DIDAS-swiss/Trust-Flow-Diagram-Repository/tree/main/food-and-beverage" target="_blank" rel="noopener">View on GitHub →</a></div>
-      </div>
-
-      <div class="flow">
-        <div class="flow-tag">Accommodation
-          <span class="flow-noga" title="NOGA 2025 division 55, Accommodation">NOGA 55</span>
-        </div>
-        <div class="flow-body">
-          <h3>Guest registration</h3>
-          <ul>
-            <li>Hotel check-in: registration data only</li>
-          </ul>
-          <span class="status">Draft</span>
-        </div>
-        <div class="flow-link"><a href="https://github.com/DIDAS-swiss/Trust-Flow-Diagram-Repository/tree/main/accommodation" target="_blank" rel="noopener">View on GitHub →</a></div>
-      </div>
-
-      <div class="flow">
-        <div class="flow-tag">Telecommunications
-          <span class="flow-noga" title="NOGA 2025 division 61, Telecommunication">NOGA 61</span>
-        </div>
-        <div class="flow-body">
-          <h3>Subscriber identification</h3>
-          <ul>
-            <li>SIM registration: identity data, retained by law</li>
-          </ul>
-          <span class="status">Draft</span>
-        </div>
-        <div class="flow-link"><a href="https://github.com/DIDAS-swiss/Trust-Flow-Diagram-Repository/tree/main/telecommunications" target="_blank" rel="noopener">View on GitHub →</a></div>
-      </div>
-
-    </div>
+    <!-- flow-index:start -->
+<div class="flow-index">
+<table>
+<thead><tr><th>Sector</th><th>NOGA</th><th>Use case family</th><th>Flow</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td rowspan="3"><a href="https://github.com/DIDAS-swiss/Trust-Flow-Diagram-Repository/tree/main/basic-flow">Basic flow</a> <a class="diagram" href="basic-flow/">Interactive diagram</a></td><td rowspan="3">Reference</td><td rowspan="3">The trust infrastructure itself</td><td><a href="https://github.com/DIDAS-swiss/Trust-Flow-Diagram-Repository/tree/main/basic-flow">Registration and trust setup</a></td><td><span class="status">Stable</span></td></tr>
+<tr><td><a href="https://github.com/DIDAS-swiss/Trust-Flow-Diagram-Repository/tree/main/basic-flow">Credential issuance</a></td><td><span class="status">Stable</span></td></tr>
+<tr><td><a href="https://github.com/DIDAS-swiss/Trust-Flow-Diagram-Repository/tree/main/basic-flow">Credential verification</a></td><td><span class="status">Stable</span></td></tr>
+<tr><td rowspan="2"><a href="https://github.com/DIDAS-swiss/Trust-Flow-Diagram-Repository/tree/main/basic-flow">Basic flow</a></td><td rowspan="2">Reference</td><td rowspan="2">Unlinkable presentation of the e-ID</td><td><a href="https://github.com/DIDAS-swiss/Trust-Flow-Diagram-Repository/blob/main/basic-flow/Unlinkable%20e-ID%20use/unlinkable-presentation.md">Unlinkable presentation of the e-ID</a></td><td><span class="status">Specified</span></td></tr>
+<tr><td><a href="https://github.com/DIDAS-swiss/Trust-Flow-Diagram-Repository/blob/main/basic-flow/Unlinkable%20e-ID%20use/six-verifier-walkthrough.md">Unlinkable e-ID use at a nightclub, hotel, Coop, vending machine, adult website and Swisscom</a></td><td><span class="status">Specified</span></td></tr>
+<tr><td rowspan="2"><a href="https://github.com/DIDAS-swiss/Trust-Flow-Diagram-Repository/tree/main/retail">Retail</a></td><td rowspan="2" title="NOGA 2025 division 47, Retail trade">47</td><td rowspan="2">Age-restricted sale</td><td><a href="https://github.com/DIDAS-swiss/Trust-Flow-Diagram-Repository/blob/main/retail/coop-beer-sale.md">Coop beer sale</a></td><td><span class="status">Specified</span></td></tr>
+<tr><td><a href="https://github.com/DIDAS-swiss/Trust-Flow-Diagram-Repository/blob/main/retail/cigarette-vending-machine.md">Cigarette vending machine</a></td><td><span class="status">Specified</span></td></tr>
+<tr><td rowspan="8"><a href="https://github.com/DIDAS-swiss/Trust-Flow-Diagram-Repository/tree/main/retail">Retail</a></td><td rowspan="8" title="NOGA 2025 division 47, Retail trade">47</td><td rowspan="8">Tobacco age verification</td><td><a href="https://github.com/DIDAS-swiss/Trust-Flow-Diagram-Repository/blob/main/retail/Tobacco%20age%20verification/pos-a-eid-at-the-till.md">Point of sale A: e-ID at the till</a></td><td><span class="status">Draft</span></td></tr>
+<tr><td><a href="https://github.com/DIDAS-swiss/Trust-Flow-Diagram-Repository/blob/main/retail/Tobacco%20age%20verification/pos-b-private-age-credential-at-the-till.md">Point of sale B: private age credential at the till</a></td><td><span class="status">Draft</span></td></tr>
+<tr><td><a href="https://github.com/DIDAS-swiss/Trust-Flow-Diagram-Repository/blob/main/retail/Tobacco%20age%20verification/vm-a-eid-at-the-vending-machine.md">Vending machine A: e-ID at the vending machine</a></td><td><span class="status">Draft</span></td></tr>
+<tr><td><a href="https://github.com/DIDAS-swiss/Trust-Flow-Diagram-Repository/blob/main/retail/Tobacco%20age%20verification/vm-b-private-age-credential-at-the-vending-machine.md">Vending machine B: private age credential at the vending machine</a></td><td><span class="status">Draft</span></td></tr>
+<tr><td><a href="https://github.com/DIDAS-swiss/Trust-Flow-Diagram-Repository/blob/main/retail/Tobacco%20age%20verification/vm-c-eid-at-the-bar-then-token.md">Vending machine C: e-ID at the bar via Check-App, then a token</a></td><td><span class="status">Draft</span></td></tr>
+<tr><td><a href="https://github.com/DIDAS-swiss/Trust-Flow-Diagram-Repository/blob/main/retail/Tobacco%20age%20verification/online-a-eid-in-the-online-shop.md">Online A: e-ID in the online shop</a></td><td><span class="status">Draft</span></td></tr>
+<tr><td><a href="https://github.com/DIDAS-swiss/Trust-Flow-Diagram-Repository/blob/main/retail/Tobacco%20age%20verification/online-b-private-age-credential-in-the-online-shop.md">Online B: private age credential in the online shop</a></td><td><span class="status">Draft</span></td></tr>
+<tr><td><a href="https://github.com/DIDAS-swiss/Trust-Flow-Diagram-Repository/blob/main/retail/Tobacco%20age%20verification/online-c-customer-card-and-age-credential.md">Online C (proposal): customer card and age credential combined</a></td><td><span class="status">Draft</span></td></tr>
+<tr><td rowspan="1"><a href="https://github.com/DIDAS-swiss/Trust-Flow-Diagram-Repository/tree/main/accommodation">Accommodation</a></td><td rowspan="1" title="NOGA 2025 division 55, Accommodation">55</td><td rowspan="1">Guest registration</td><td><a href="https://github.com/DIDAS-swiss/Trust-Flow-Diagram-Repository/blob/main/accommodation/hotel-check-in.md">Hotel check-in</a></td><td><span class="status">Specified</span></td></tr>
+<tr><td rowspan="1"><a href="https://github.com/DIDAS-swiss/Trust-Flow-Diagram-Repository/tree/main/food-and-beverage">Food and beverage</a></td><td rowspan="1" title="NOGA 2025 division 56, Food and beverage service activities">56</td><td rowspan="1">Venue entry</td><td><a href="https://github.com/DIDAS-swiss/Trust-Flow-Diagram-Repository/blob/main/food-and-beverage/nightclub-entry.md">Nightclub entry</a></td><td><span class="status">Specified</span></td></tr>
+<tr><td rowspan="1"><a href="https://github.com/DIDAS-swiss/Trust-Flow-Diagram-Repository/tree/main/telecommunications">Telecommunications</a></td><td rowspan="1" title="NOGA 2025 division 61, Telecommunication">61</td><td rowspan="1">Subscriber identification</td><td><a href="https://github.com/DIDAS-swiss/Trust-Flow-Diagram-Repository/blob/main/telecommunications/sim-registration.md">SIM registration</a></td><td><span class="status">Specified</span></td></tr>
+<tr><td rowspan="3"><a href="https://github.com/DIDAS-swiss/Trust-Flow-Diagram-Repository/tree/main/banking">Banking</a></td><td rowspan="3" title="NOGA 2025 division 64, Financial service activities, except insurance and pension funding">64</td><td rowspan="3">KYC credential</td><td><a href="https://github.com/DIDAS-swiss/Trust-Flow-Diagram-Repository/blob/main/banking/KYC%20Credential/Online%20Onboarding%20%26%20KYC%20Credential%20Issuance.svg">Online onboarding and KYC credential issuance</a></td><td><span class="status">In progress</span></td></tr>
+<tr><td><a href="https://github.com/DIDAS-swiss/Trust-Flow-Diagram-Repository/blob/main/banking/KYC%20Credential/KYC%20Credential%20Sharing.svg">KYC credential sharing</a></td><td><span class="status">In progress</span></td></tr>
+<tr><td><a href="https://github.com/DIDAS-swiss/Trust-Flow-Diagram-Repository/blob/main/banking/KYC%20Credential/Re-KYC%20Periodic%20Reevaluation.svg">Re-KYC periodic reevaluation</a></td><td><span class="status">In progress</span></td></tr>
+<tr><td rowspan="1"><a href="https://github.com/DIDAS-swiss/Trust-Flow-Diagram-Repository/tree/main/banking">Banking</a></td><td rowspan="1" title="NOGA 2025 division 64, Financial service activities, except insurance and pension funding">64</td><td rowspan="1">Re-identification after a forgotten password</td><td><a href="https://github.com/DIDAS-swiss/Trust-Flow-Diagram-Repository/blob/main/banking/Re-Identification%20After%20Forgotten%20Password/Online%20Banking%20Reidentification%20V1%20-%20Online%20Banking%20Reidentification.svg">Online banking re-identification</a></td><td><span class="status">In progress</span></td></tr>
+<tr><td rowspan="1"><a href="https://github.com/DIDAS-swiss/Trust-Flow-Diagram-Repository/tree/main/banking">Banking</a></td><td rowspan="1" title="NOGA 2025 division 64, Financial service activities, except insurance and pension funding">64</td><td rowspan="1">Re-identification at the age of majority</td><td><a href="https://github.com/DIDAS-swiss/Trust-Flow-Diagram-Repository/blob/main/banking/Re-Identification%20at%20Age%20of%20Majority/QES%20for%2018%20year%20old%20re-identification.svg">QES for 18-year-old re-identification</a></td><td><span class="status">In progress</span></td></tr>
+<tr><td rowspan="3"><a href="https://github.com/DIDAS-swiss/Trust-Flow-Diagram-Repository/tree/main/education">Education</a></td><td rowspan="3" title="NOGA 2025 division 85, Education">85</td><td rowspan="3">Certificates and enrolment</td><td><a href="https://github.com/DIDAS-swiss/Trust-Flow-Diagram-Repository/blob/main/education/High%20school%20Certificate%20Issuance.svg">High school certificate issuance</a></td><td><span class="status">In progress</span></td></tr>
+<tr><td><a href="https://github.com/DIDAS-swiss/Trust-Flow-Diagram-Repository/blob/main/education/University%20immatriculation.svg">University immatriculation</a></td><td><span class="status">In progress</span></td></tr>
+<tr><td><a href="https://github.com/DIDAS-swiss/Trust-Flow-Diagram-Repository/blob/main/education/Matura%20credential%20issuance%20without%20e-ID.md">Issuing a Matura credential without the e-ID (DIDAS proposal)</a></td><td><span class="status">Draft</span></td></tr>
+<tr><td rowspan="10"><a href="https://github.com/DIDAS-swiss/Trust-Flow-Diagram-Repository/tree/main/health">Health</a> <a class="diagram" href="health/">Interactive diagram</a></td><td rowspan="10" title="NOGA 2025 division 86, Human health activities">86</td><td rowspan="10">Immunization and vaccination records</td><td><a href="https://github.com/DIDAS-swiss/Trust-Flow-Diagram-Repository/blob/main/health/flows/F-01-actor-onboarding.md">Becoming an actor in the health trust domain</a></td><td><span class="status">Partial</span></td></tr>
+<tr><td><a href="https://github.com/DIDAS-swiss/Trust-Flow-Diagram-Repository/blob/main/health/flows/F-02-immunization-issuance.md">Recording an administered dose</a></td><td><span class="status">Implemented</span></td></tr>
+<tr><td><a href="https://github.com/DIDAS-swiss/Trust-Flow-Diagram-Repository/blob/main/health/flows/F-03-immunization-minimal-disclosure.md">Presenting vaccination evidence with minimal disclosure</a></td><td><span class="status">Implemented</span></td></tr>
+<tr><td><a href="https://github.com/DIDAS-swiss/Trust-Flow-Diagram-Repository/blob/main/health/flows/F-04-practice-check-in.md">Check-in at the practice</a></td><td><span class="status">Implemented</span></td></tr>
+<tr><td><a href="https://github.com/DIDAS-swiss/Trust-Flow-Diagram-Repository/blob/main/health/flows/F-05-prescription-redemption.md">Prescription and its redemption</a></td><td><span class="status">Implemented</span></td></tr>
+<tr><td><a href="https://github.com/DIDAS-swiss/Trust-Flow-Diagram-Repository/blob/main/health/flows/F-06-lifecycle-and-correction.md">Correction, suspension and revocation</a></td><td><span class="status">Partial</span></td></tr>
+<tr><td><a href="https://github.com/DIDAS-swiss/Trust-Flow-Diagram-Repository/blob/main/health/flows/F-07-model-projection.md">Projecting a presented credential into FHIR and openEHR</a></td><td><span class="status">Implemented</span></td></tr>
+<tr><td><a href="https://github.com/DIDAS-swiss/Trust-Flow-Diagram-Repository/blob/main/health/flows/F-08-patient-summary.md">Assembling an International Patient Summary from held credentials</a></td><td><span class="status">Roadmap</span></td></tr>
+<tr><td><a href="https://github.com/DIDAS-swiss/Trust-Flow-Diagram-Repository/blob/main/health/flows/F-09-secondary-use.md">Secondary use under revocable research consent</a></td><td><span class="status">Roadmap</span></td></tr>
+<tr><td><a href="https://github.com/DIDAS-swiss/Trust-Flow-Diagram-Repository/blob/main/health/flows/F-10-continuous-data.md">Wearables and continuous data</a></td><td><span class="status">Roadmap</span></td></tr>
+<tr><td rowspan="1"><a href="https://github.com/DIDAS-swiss/Trust-Flow-Diagram-Repository/tree/main/health">Health</a></td><td rowspan="1" title="NOGA 2025 division 86, Human health activities">86</td><td rowspan="1">Population health statistics</td><td><a href="https://github.com/DIDAS-swiss/Trust-Flow-Diagram-Repository/blob/main/health/flows/F-11-coverage-survey.md">Answering the national coverage survey</a></td><td><span class="status">Roadmap</span></td></tr>
+</tbody>
+</table>
+</div>
+<p class="section-note">37 flows, generated from the sector metadata.</p>
+<!-- flow-index:end -->
   </section>
 
   <section>

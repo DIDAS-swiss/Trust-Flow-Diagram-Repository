@@ -79,6 +79,7 @@ body:
         - "health/immunization — Immunization and vaccination records"
         - "health/public-health-statistics — Population health statistics"
         - "retail/age-restricted-sale — Age-restricted sale"
+        - "retail/tobacco-age-verification — Tobacco age verification"
         - "telecommunications/subscriber-identification — Subscriber identification"
         - "a new family — described below"
     validations:
