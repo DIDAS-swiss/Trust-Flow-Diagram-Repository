@@ -14,7 +14,7 @@
 #
 # Why a local copy rather than a link: the same reason noga-2025.yaml exists.
 # Classifying should be a choice from a list, and the checker has to work
-# offline. The canonical upstream is Accelerate-GmbH/industry-function-graph; a function added
+# offline. The upstream scheme is industry-function-graph; a function added
 # there should be copied here in the pull request that first uses it.
 #
 # Functions are not exclusive. Two sectors performing the same function is the
@@ -38,7 +38,7 @@
 scheme:
   name: IFM business functions
   publisher: DIDAS
-  source: https://github.com/Accelerate-GmbH/industry-function-graph
+  source: https://github.com/DIDAS-swiss/industry-function-graph
   lookup: https://didas-swiss.github.io/industry-function-graph/
   aligned_to: UN CBF and APQC PCF, recorded upstream as SKOS mapping relations
   retrieved: 2026-09-12
@@ -79,10 +79,10 @@ functions:
   - id: certification-and-attestation
     title: Certification and attestation
     definition: >-
-      Issuing an attested statement about a subject, a product or a process under
-      an applicable authority or governance framework — a diploma, a certificate,
-      an accreditation. Whether the statement carries authority is a property of
-      that framework, not of the signature on it.
+      Issuing an attested statement about a subject, a product or a process
+      under an applicable authority or governance framework — a diploma, a
+      certificate, an accreditation. Whether the statement carries authority is
+      a property of that framework, not of the signature on it.
 
   - id: regulatory-compliance
     title: Regulatory compliance
