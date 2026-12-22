@@ -14,11 +14,11 @@ families:
     functions:
       primary: eligibility-verification
       supporting: [access-management]
-    states:
+    conditions:
       # The presentation is the unlinkable presentation block in basic-flow,
       # which establishes the state this family requires.
-      requires: [age-attribute-proven]
-      establishes: [access-granted]
+      requires: [age-threshold-established]
+      provides: [access-granted]
     flows:
       - id: nightclub-entry
         title: Nightclub entry

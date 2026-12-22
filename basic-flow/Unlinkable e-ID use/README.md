@@ -10,7 +10,7 @@ A reusable building block and a walkthrough that composes it with sector flows.
 - [Unlinkable presentation of the e-ID](./unlinkable-presentation.md): the
   reusable block. One verifier requests a set of claims; the wallet presents an
   unused credential of the e-ID batch with only those claims. It requires
-  `eid-held` and establishes `age-attribute-proven` or `identity-verified`. The
+  `eid-held` and establishes `age-threshold-established` or `identity-verified`. The
   page records the mechanisms behind
   [unlinkability](https://didas-swiss.github.io/didas-glossary/#term:unlinkability)
   with their sources, the e-ID governance and the general open points.
@@ -24,15 +24,15 @@ A reusable building block and a walkthrough that composes it with sector flows.
 basic-flow/trust-infrastructure
     -> basic-flow/unlinkable-presentation              via eid-held
 basic-flow/unlinkable-presentation
-    -> food-and-beverage/venue-entry                   via age-attribute-proven
-    -> retail/age-restricted-sale                      via age-attribute-proven
+    -> food-and-beverage/venue-entry                   via age-threshold-established
+    -> retail/age-restricted-sale                      via age-threshold-established
     -> accommodation/guest-registration                via identity-verified
     -> telecommunications/subscriber-identification    via identity-verified
 ```
 
 `python3 scripts/check-classification.py` derives this chain from the `requires`
 and `establishes` states in each `sector.yaml`. A new age-gated flow in any
-sector plugs into the block by requiring `age-attribute-proven`.
+sector plugs into the block by requiring `age-threshold-established`.
 
 ## Use cases
 
