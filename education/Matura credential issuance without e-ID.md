@@ -5,7 +5,7 @@ kind: flow
 interaction_scope: multi-party
 composition: atomic
 data_mode: discrete
-status: specified
+status: draft
 actors:
   - holder               # high-school student, swiyu wallet
   - issuer               # high school or canton; missing: which of the two
