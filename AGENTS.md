@@ -9,7 +9,7 @@ People follow the same rules through the [README](README.md),
 - [EDITORIAL_POLICY.md](EDITORIAL_POLICY.md): language and editorial rules for
   all text, common to the DIDAS repositories.
 - [CLASSIFICATION.md](CLASSIFICATION.md): sectors, families, functions and the
-  states that define how flows compose.
+  conditions that define how flows compose.
 
 ## Rules
 
@@ -39,6 +39,6 @@ python3 scripts/check-classification.py
 python3 scripts/editorial_check.py --changed origin/main
 ```
 
-After a change to a `sector.yaml`, `states.yaml`, `functions.yaml` or
+After a change to a `sector.yaml`, `conditions.yaml`, `conditions-proposed.yaml`, `functions.yaml` or
 `noga-2025.yaml`, regenerate the issue form with
 `python3 scripts/check-classification.py --issue-form`.

@@ -30,9 +30,9 @@ families:
     functions:
       primary: eligibility-verification
       supporting: [identity-proofing]
-    states:
+    conditions:
       requires: [eid-held]
-      establishes: [age-attribute-proven, identity-verified]
+      provides: [age-threshold-established, identity-verified]
     flows:
       - id: unlinkable-presentation
         title: Unlinkable presentation of the e-ID

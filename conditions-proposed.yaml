@@ -1,0 +1,39 @@
+# Conditions proposed to industry-function-graph and not yet defined there
+#
+# A family in this repository may require or provide a condition listed here.
+# The classification check reports it as a note, not an error, so a flow does
+# not wait for the upstream graph to learn the concept it needs.
+#
+# Each entry is proposed upstream, and `proposed_upstream` links that proposal.
+# When the sync brings the condition into conditions.yaml, the entry here is
+# removed and the families keep the same id. If upstream accepts it under
+# another id, the families switch to that id in the same change.
+#
+#     python3 scripts/check-classification.py
+#
+# The fields follow conditions.yaml. `needed_by` lists the families that use the
+# condition, which is the evidence the proposal rests on.
+
+proposed:
+  - id: restricted-sale-permitted
+    title: Restricted sale permitted
+    kind: outcome
+    definition: >-
+      The seller has established that the statutory conditions for supplying an
+      age-restricted product to the subject are met, so the sale may go ahead.
+    proposed_upstream: https://github.com/Accelerate-GmbH/industry-function-graph/pull/2
+    needed_by:
+      - retail/age-restricted-sale
+      - retail/tobacco-age-verification
+
+  - id: statutory-identification-recorded
+    title: Statutory identification recorded
+    kind: outcome
+    definition: >-
+      The obligated party has identified the subject and recorded the
+      identification data a statute requires it to keep, such as a guest
+      registration or a subscriber record.
+    proposed_upstream: https://github.com/Accelerate-GmbH/industry-function-graph/pull/2
+    needed_by:
+      - accommodation/guest-registration
+      - telecommunications/subscriber-identification

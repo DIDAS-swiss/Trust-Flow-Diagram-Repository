@@ -45,7 +45,7 @@ sequenceDiagram
 | | State |
 | --- | --- |
 | Requires | `identity-verified`, established by the unlinkable presentation block |
-| Establishes | `statutory-identification-recorded` |
+| Provides | `statutory-identification-recorded` |
 
 ## Legal basis
 

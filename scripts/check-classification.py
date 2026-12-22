@@ -68,6 +68,12 @@ ISSUE_FORM_PATH = ROOT / ".github" / "ISSUE_TEMPLATE" / "new-flow.yml"
 # state while upstream published nothing to compare against.
 STREAMS_PATH = ROOT / "value-streams.yaml"
 CONDITIONS_PATH = ROOT / "conditions.yaml"
+# Conditions a flow here needs and upstream does not define yet. Each entry
+# links the proposal made upstream. A family may use a proposed condition, with
+# a note rather than an error, so that a new flow does not wait for the graph
+# to learn its concept. Once the sync brings the condition down, the entry is
+# removed here (scripts/conditions-proposals.py reports which).
+PROPOSED_PATH = ROOT / "conditions-proposed.yaml"
 
 # The four kinds upstream types a condition with. Evidence is what a party can
 # show, a fact is what has been established about them, a relationship is a
@@ -212,6 +218,35 @@ def load_simple(path, key, errors: list[str]) -> dict | None:
     return entries
 
 
+def load_proposed(conditions: dict | None, errors: list[str],
+                  notes: list[str]) -> dict:
+    """Proposed conditions, {id: entry}. The file is optional."""
+    if not PROPOSED_PATH.exists():
+        return {}
+    try:
+        data = yaml.safe_load(PROPOSED_PATH.read_text()) or {}
+    except yaml.YAMLError as exc:
+        errors.append(f"{PROPOSED_PATH.name}: not valid YAML: {exc}")
+        return {}
+    proposed = {}
+    for entry in data.get("proposed") or []:
+        if not isinstance(entry, dict) or not entry.get("id"):
+            errors.append(f"{PROPOSED_PATH.name}: every entry needs an `id`")
+            continue
+        ident = str(entry["id"])
+        for field in ("title", "kind", "definition", "proposed_upstream"):
+            if not entry.get(field):
+                errors.append(f"{PROPOSED_PATH.name}: {ident} has no `{field}`")
+        if conditions and ident in conditions:
+            notes.append(
+                f"{PROPOSED_PATH.name}: {ident} is now in {CONDITIONS_PATH.name}. "
+                f"Remove the proposed entry; the families keep the same id"
+            )
+            continue
+        proposed[ident] = dict(entry, _proposed=True)
+    return proposed
+
+
 def check_conditions_catalogue(conditions: dict | None, errors: list[str]) -> None:
     """The catalogue checks the sectors, so something has to check the catalogue."""
     if conditions is None:
@@ -309,6 +344,13 @@ def check_conditions_block(where: str, family: dict, conditions: dict | None,
         if not isinstance(values, list):
             continue
         for value in values:
+            entry = conditions.get(str(value))
+            if entry is not None and entry.get("_proposed"):
+                notes.append(
+                    f"{where}: `conditions.{field}` names {value!r}, proposed upstream "
+                    f"and not yet in {CONDITIONS_PATH.name}: {entry.get('proposed_upstream')}"
+                )
+                continue
             if str(value) not in conditions:
                 errors.append(
                     f"{where}: `conditions.{field}` names {value!r}, which is not in "
@@ -885,6 +927,9 @@ def main(argv: list[str]) -> int:
     functions = load_functions(errors)
     streams = load_simple(STREAMS_PATH, "streams", errors)
     conditions = load_simple(CONDITIONS_PATH, "conditions", errors)
+    proposed = load_proposed(conditions, errors, notes)
+    if conditions is not None:
+        conditions = {**conditions, **proposed}
     check_conditions_catalogue(conditions, errors)
 
     if argv and argv[0] == "--noga":

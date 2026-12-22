@@ -22,7 +22,7 @@ protocols:
 preconditions:
   - eid-held
 produces:
-  - age-attribute-proven      # when only an age claim is requested
+  - age-threshold-established      # when only an age claim is requested
   - identity-verified         # when identity attributes are requested
 glossary:
   - https://didas-swiss.github.io/didas-glossary/#term:unlinkability
@@ -43,7 +43,7 @@ verifiers ([unlinkability](https://didas-swiss.github.io/didas-glossary/#term:un
 Sector flows use this block for their presentation step and add what is
 specific to them: which claims they request, on which legal basis, and what
 the verifier does with the result. The block requires `eid-held` and, depending
-on the requested claims, establishes `age-attribute-proven` or
+on the requested claims, establishes `age-threshold-established` or
 `identity-verified`, which is the state the sector flows require. The
 [six-verifier walkthrough](./six-verifier-walkthrough.md) shows the block used
 by six verifiers in five sectors.
