@@ -8,6 +8,8 @@ noga:
   scheme: NOGA 2025
 families:
   # One family so far, so the flows sit directly under the sector directory.
+  # Same states as telecommunications/subscriber-identification. Kept as a separate family by
+  # decision: different sectors, legal bases and statutory records.
   - id: guest-registration
     title: Guest registration
     status: draft
