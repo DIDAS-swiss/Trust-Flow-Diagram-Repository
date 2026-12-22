@@ -58,17 +58,17 @@ inside them.
 | [Education](./education) | 85 | Certificates and enrolment | [High school certificate issuance](./education/High%20school%20Certificate%20Issuance.svg) | In progress |
 |  |  |  | [University immatriculation](./education/University%20immatriculation.svg) | In progress |
 |  |  |  | [Issuing a Matura credential without the e-ID (DIDAS proposal)](./education/Matura%20credential%20issuance%20without%20e-ID.md) | Draft |
-| [Health](./health) | 86 | Immunization and vaccination records | [Becoming an actor in the health trust domain](./health/flows/F-01-actor-onboarding.md) | Partial |
-|  |  |  | [Recording an administered dose](./health/flows/F-02-immunization-issuance.md) | Implemented |
-|  |  |  | [Presenting vaccination evidence with minimal disclosure](./health/flows/F-03-immunization-minimal-disclosure.md) | Implemented |
-|  |  |  | [Check-in at the practice](./health/flows/F-04-practice-check-in.md) | Implemented |
-|  |  |  | [Prescription and its redemption](./health/flows/F-05-prescription-redemption.md) | Implemented |
-|  |  |  | [Correction, suspension and revocation](./health/flows/F-06-lifecycle-and-correction.md) | Partial |
-|  |  |  | [Projecting a presented credential into FHIR and openEHR](./health/flows/F-07-model-projection.md) | Implemented |
-|  |  |  | [Assembling an International Patient Summary from held credentials](./health/flows/F-08-patient-summary.md) | Roadmap |
-|  |  |  | [Secondary use under revocable research consent](./health/flows/F-09-secondary-use.md) | Roadmap |
-|  |  |  | [Wearables and continuous data](./health/flows/F-10-continuous-data.md) | Roadmap |
-| [Health](./health) | 86 | Population health statistics | [Answering the national coverage survey](./health/flows/F-11-coverage-survey.md) | Roadmap |
+| [Health](./health) | 86 | Immunization and vaccination records | [Becoming an actor in the health trust domain](./health/flows/F-01-actor-onboarding.md) | Draft |
+|  |  |  | [Recording an administered dose](./health/flows/F-02-immunization-issuance.md) | Draft |
+|  |  |  | [Presenting vaccination evidence with minimal disclosure](./health/flows/F-03-immunization-minimal-disclosure.md) | Draft |
+|  |  |  | [Check-in at the practice](./health/flows/F-04-practice-check-in.md) | Draft |
+|  |  |  | [Prescription and its redemption](./health/flows/F-05-prescription-redemption.md) | Draft |
+|  |  |  | [Correction, suspension and revocation](./health/flows/F-06-lifecycle-and-correction.md) | Draft |
+|  |  |  | [Projecting a presented credential into FHIR and openEHR](./health/flows/F-07-model-projection.md) | Draft |
+|  |  |  | [Assembling an International Patient Summary from held credentials](./health/flows/F-08-patient-summary.md) | Draft |
+|  |  |  | [Secondary use under revocable research consent](./health/flows/F-09-secondary-use.md) | Draft |
+|  |  |  | [Wearables and continuous data](./health/flows/F-10-continuous-data.md) | Draft |
+| [Health](./health) | 86 | Population health statistics | [Answering the national coverage survey](./health/flows/F-11-coverage-survey.md) | Draft |
 
 37 flows. Generated from the `sector.yaml` files by `scripts/build-flow-index.py`; do not edit the table by hand.
 <!-- flow-index:end -->

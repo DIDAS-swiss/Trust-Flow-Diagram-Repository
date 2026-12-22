@@ -5,7 +5,7 @@ kind: transformation
 interaction_scope: local
 composition: atomic
 data_mode: discrete
-status: implemented
+status: draft
 roadmap_step: 1
 profile_status: mixed
 profile_gaps:
