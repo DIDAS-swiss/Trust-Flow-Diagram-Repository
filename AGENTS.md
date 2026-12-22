@@ -39,6 +39,6 @@ python3 scripts/check-classification.py
 python3 scripts/editorial_check.py --changed origin/main
 ```
 
-After a change to a `sector.yaml`, `states.yaml`, `functions.yaml` or
+After a change to a `sector.yaml`, `conditions.yaml`, `conditions-proposed.yaml`, `functions.yaml` or
 `noga-2025.yaml`, regenerate the issue form with
 `python3 scripts/check-classification.py --issue-form`.
