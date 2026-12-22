@@ -10,47 +10,68 @@ This repository shows **how trust and data move** in different real-world use ca
 
 The Swiss e-ID trust infrastructure looks similar on paper across use cases — issue a credential, hold it in a wallet, present it, verify it — but the details differ a lot depending on context. This repo collects concrete, worked examples so that "how does trust actually flow here and how do we implement the end-points" has a diagram to point to instead of a vague description.
 
-## Structure
+## Flows
 
-```
-trust-flows-e-id/
-├── basic-flow/     reference flow: the trust infrastructure itself
-├── banking/        KYC, re-identification, 18-year-old re-identification
-├── education/      issuance of a Maturitätszeugnis, university onboarding
-└── health/         vaccination records, consultation, prescription
-```
-
-Sector directories are named after their [NOGA
-2025](https://www.kubb-tool.bfs.admin.ch/en) division, so that "banking",
-"finance" and "financial services" cannot become three directories for one
-sector. [`CLASSIFICATION.md`](./CLASSIFICATION.md) describes the convention and
-the `sector.yaml` each sector carries. The divisions themselves are codified in
-[`noga-2025.yaml`](./noga-2025.yaml), so classifying a new sector is a search
-rather than a transcription:
+Every flow is filed under a sector and a use case family. Sector directories are
+named after their [NOGA 2025](https://www.kubb-tool.bfs.admin.ch/en) division,
+so that "banking", "finance" and "financial services" cannot become three
+directories for one sector. [`CLASSIFICATION.md`](./CLASSIFICATION.md)
+describes the convention and the `sector.yaml` each sector carries; the
+divisions are codified in [`noga-2025.yaml`](./noga-2025.yaml):
 
 ```bash
 python3 scripts/check-classification.py --noga insurance
 ```
 
-### [`basic-flow/`](./basic-flow)
-The reference model. It shows the trust infrastructure end-to-end — onboarding, issuance, and verification — including the underlying data, protocols, and cryptography.
+[`basic-flow/`](./basic-flow) is the reference model: the trust infrastructure
+end to end, including the underlying data, protocols and cryptography, published
+as an [interactive diagram](https://didas-swiss.github.io/Trust-Flow-Diagram-Repository/basic-flow/).
+The other flows abstract some of these steps; `basic-flow` shows what happens
+inside them.
 
-**All other flows in this repo intentionally abstract some of these steps** (e.g. "the VC is verified" is shown as a single step). If you want to understand what actually happens inside a step like that, `basic-flow` is where to look.
+<!-- flow-index:start -->
+| Sector | NOGA | Use case family | Flow | Status |
+| --- | --- | --- | --- | --- |
+| [Basic flow](./basic-flow) | Reference | The trust infrastructure itself | [Registration and trust setup](./basic-flow) | Stable |
+|  |  |  | [Credential issuance](./basic-flow) | Stable |
+|  |  |  | [Credential verification](./basic-flow) | Stable |
+| [Basic flow](./basic-flow) | Reference | Unlinkable presentation of the e-ID | [Unlinkable presentation of the e-ID](./basic-flow/Unlinkable%20e-ID%20use/unlinkable-presentation.md) | Specified |
+|  |  |  | [Unlinkable e-ID use at a nightclub, hotel, Coop, vending machine, adult website and Swisscom](./basic-flow/Unlinkable%20e-ID%20use/six-verifier-walkthrough.md) | Specified |
+| [Retail](./retail) | 47 | Age-restricted sale | [Coop beer sale](./retail/coop-beer-sale.md) | Specified |
+|  |  |  | [Cigarette vending machine](./retail/cigarette-vending-machine.md) | Specified |
+| [Retail](./retail) | 47 | Tobacco age verification | [Point of sale A: e-ID at the till](./retail/Tobacco%20age%20verification/pos-a-eid-at-the-till.md) | Draft |
+|  |  |  | [Point of sale B: private age credential at the till](./retail/Tobacco%20age%20verification/pos-b-private-age-credential-at-the-till.md) | Draft |
+|  |  |  | [Vending machine A: e-ID at the vending machine](./retail/Tobacco%20age%20verification/vm-a-eid-at-the-vending-machine.md) | Draft |
+|  |  |  | [Vending machine B: private age credential at the vending machine](./retail/Tobacco%20age%20verification/vm-b-private-age-credential-at-the-vending-machine.md) | Draft |
+|  |  |  | [Vending machine C: e-ID at the bar via Check-App, then a token](./retail/Tobacco%20age%20verification/vm-c-eid-at-the-bar-then-token.md) | Draft |
+|  |  |  | [Online A: e-ID in the online shop](./retail/Tobacco%20age%20verification/online-a-eid-in-the-online-shop.md) | Draft |
+|  |  |  | [Online B: private age credential in the online shop](./retail/Tobacco%20age%20verification/online-b-private-age-credential-in-the-online-shop.md) | Draft |
+|  |  |  | [Online C (proposal): customer card and age credential combined](./retail/Tobacco%20age%20verification/online-c-customer-card-and-age-credential.md) | Draft |
+| [Accommodation](./accommodation) | 55 | Guest registration | [Hotel check-in](./accommodation/hotel-check-in.md) | Specified |
+| [Food and beverage](./food-and-beverage) | 56 | Venue entry | [Nightclub entry](./food-and-beverage/nightclub-entry.md) | Specified |
+| [Telecommunications](./telecommunications) | 61 | Subscriber identification | [SIM registration](./telecommunications/sim-registration.md) | Specified |
+| [Banking](./banking) | 64 | KYC credential | [Online onboarding and KYC credential issuance](./banking/KYC%20Credential/Online%20Onboarding%20%26%20KYC%20Credential%20Issuance.svg) | In progress |
+|  |  |  | [KYC credential sharing](./banking/KYC%20Credential/KYC%20Credential%20Sharing.svg) | In progress |
+|  |  |  | [Re-KYC periodic reevaluation](./banking/KYC%20Credential/Re-KYC%20Periodic%20Reevaluation.svg) | In progress |
+| [Banking](./banking) | 64 | Re-identification after a forgotten password | [Online banking re-identification](./banking/Re-Identification%20After%20Forgotten%20Password/Online%20Banking%20Reidentification%20V1%20-%20Online%20Banking%20Reidentification.svg) | In progress |
+| [Banking](./banking) | 64 | Re-identification at the age of majority | [QES for 18-year-old re-identification](./banking/Re-Identification%20at%20Age%20of%20Majority/QES%20for%2018%20year%20old%20re-identification.svg) | In progress |
+| [Education](./education) | 85 | Certificates and enrolment | [High school certificate issuance](./education/High%20school%20Certificate%20Issuance.svg) | In progress |
+|  |  |  | [University immatriculation](./education/University%20immatriculation.svg) | In progress |
+|  |  |  | [Issuing a Matura credential without the e-ID (DIDAS proposal)](./education/Matura%20credential%20issuance%20without%20e-ID.md) | Draft |
+| [Health](./health) | 86 | Immunization and vaccination records | [Becoming an actor in the health trust domain](./health/flows/F-01-actor-onboarding.md) | Partial |
+|  |  |  | [Recording an administered dose](./health/flows/F-02-immunization-issuance.md) | Implemented |
+|  |  |  | [Presenting vaccination evidence with minimal disclosure](./health/flows/F-03-immunization-minimal-disclosure.md) | Implemented |
+|  |  |  | [Check-in at the practice](./health/flows/F-04-practice-check-in.md) | Implemented |
+|  |  |  | [Prescription and its redemption](./health/flows/F-05-prescription-redemption.md) | Implemented |
+|  |  |  | [Correction, suspension and revocation](./health/flows/F-06-lifecycle-and-correction.md) | Partial |
+|  |  |  | [Projecting a presented credential into FHIR and openEHR](./health/flows/F-07-model-projection.md) | Implemented |
+|  |  |  | [Assembling an International Patient Summary from held credentials](./health/flows/F-08-patient-summary.md) | Roadmap |
+|  |  |  | [Secondary use under revocable research consent](./health/flows/F-09-secondary-use.md) | Roadmap |
+|  |  |  | [Wearables and continuous data](./health/flows/F-10-continuous-data.md) | Roadmap |
+| [Health](./health) | 86 | Population health statistics | [Answering the national coverage survey](./health/flows/F-11-coverage-survey.md) | Roadmap |
 
-This flow is modeled with [LikeC4](https://likec4.dev) and published as an interactive diagram:
-
-**👉 Live diagram: https://didas-swiss.github.io/Trust-Flow-Diagram-Repository/basic-flow/**
-
-See [`basic-flow/README.md`](./basic-flow/README.md) for what the model contains and how it's built and deployed.
-
-### [`banking/`](./banking)
-Flows for KYC onboarding, re-identification, and re-identification of a user who was onboarded as a minor and has since turned 18.
-
-### [`education/`](./education)
-Flows for issuance of a Maturitätszeugnis (upper-secondary school leaving certificate) and for university onboarding using the e-ID and Maturitätszeugnis VC.
-
-### [`health/`](./health)
-Flows for vaccination records held in the patient's wallet: issuing a dose, proving protection while disclosing four claims out of eighteen, check-in against an e-ID and an insurance card, a prescription redeemed once, and correcting a record. Modelled in LikeC4 and bound to the eHealth Suisse exchange formats.
+37 flows. Generated from the `sector.yaml` files by `scripts/build-flow-index.py`; do not edit the table by hand.
+<!-- flow-index:end -->
 
 ## License
 

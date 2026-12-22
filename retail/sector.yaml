@@ -1,0 +1,69 @@
+sector: retail
+title: Retail
+noga:
+  division: "47"
+  division_title: Retail trade
+  section: G
+  section_title: Wholesale and retail trade
+  scheme: NOGA 2025
+families:
+  # The first family has no directory, so its flows sit directly under the
+  # sector directory.
+  - id: age-restricted-sale
+    title: Age-restricted sale
+    status: draft
+    functions:
+      primary: eligibility-verification
+      supporting: [regulatory-compliance]
+    states:
+      # The presentation is the unlinkable presentation block in basic-flow,
+      # which establishes the state this family requires.
+      requires: [age-attribute-proven]
+      establishes: [restricted-sale-permitted]
+    flows:
+      - id: coop-beer-sale
+        title: Coop beer sale
+        status: specified
+      - id: cigarette-vending-machine
+        title: Cigarette vending machine
+        status: specified
+  # Same NOGA division, separate family: the flows of the tobacco age
+  # verification consultation. The e-ID variants (A, and C at the vending
+  # machine) build on the unlinkable presentation block. The B variants and
+  # Online C rest on a private age credential under an industry-standard trust
+  # framework that does not exist yet, so the family requires no state.
+  - id: tobacco-age-verification
+    title: Tobacco age verification
+    directory: Tobacco age verification
+    status: draft
+    functions:
+      primary: eligibility-verification
+      supporting: [regulatory-compliance]
+    states:
+      requires: []
+      establishes: [restricted-sale-permitted]
+    flows:
+      - id: tobacco-pos-a-eid-at-the-till
+        title: "Point of sale A: e-ID at the till"
+        status: draft
+      - id: tobacco-pos-b-private-age-credential-at-the-till
+        title: "Point of sale B: private age credential at the till"
+        status: draft
+      - id: tobacco-vm-a-eid-at-the-vending-machine
+        title: "Vending machine A: e-ID at the vending machine"
+        status: draft
+      - id: tobacco-vm-b-private-age-credential-at-the-vending-machine
+        title: "Vending machine B: private age credential at the vending machine"
+        status: draft
+      - id: tobacco-vm-c-eid-at-the-bar-then-token
+        title: "Vending machine C: e-ID at the bar via Check-App, then a token"
+        status: draft
+      - id: tobacco-online-a-eid-in-the-online-shop
+        title: "Online A: e-ID in the online shop"
+        status: draft
+      - id: tobacco-online-b-private-age-credential-in-the-online-shop
+        title: "Online B: private age credential in the online shop"
+        status: draft
+      - id: tobacco-online-c-customer-card-and-age-credential
+        title: "Online C (proposal): customer card and age credential combined"
+        status: draft

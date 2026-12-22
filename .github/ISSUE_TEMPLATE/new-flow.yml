@@ -18,9 +18,13 @@ body:
       label: "Sector directory"
       description: "The industry the relying party operates in, not the industry of whoever wrote the flow. A bank verifying a school certificate is a banking flow."
       options:
+        - "accommodation — Accommodation (division 55)"
         - "banking — Banking (division 64)"
         - "education — Education (division 85)"
+        - "food-and-beverage — Food and beverage (division 56)"
         - "health — Health (division 86)"
+        - "retail — Retail (division 47)"
+        - "telecommunications — Telecommunications (division 61)"
         - "a new sector — not listed above"
     validations:
       required: true
@@ -40,6 +44,8 @@ body:
         - "46 — Wholesale trade (section G)"
         - "47 — Retail trade (section G)"
         - "49 — Land transport and transport via pipelines (section H)"
+        - "55 — Accommodation (section I)"
+        - "56 — Food and beverage service activities (section I)"
         - "61 — Telecommunication (section K)"
         - "64 — Financial service activities, except insurance and pension funding (section L) — already banking/"
         - "65 — Insurance, reinsurance and pension funding, except compulsory social security (section L)"
@@ -62,13 +68,19 @@ body:
       label: "Family"
       description: "A family groups flows that share a trigger and a set of actors. Pick the one this joins, or say it starts a new one."
       options:
+        - "accommodation/guest-registration — Guest registration"
         - "banking/kyc-credential — KYC credential"
         - "banking/re-identification-forgotten-password — Re-identification after a forgotten password"
         - "banking/re-identification-age-of-majority — Re-identification at the age of majority"
         - "basic-flow/trust-infrastructure — The trust infrastructure itself"
+        - "basic-flow/unlinkable-presentation — Unlinkable presentation of the e-ID"
         - "education/certificates-and-enrolment — Certificates and enrolment"
+        - "food-and-beverage/venue-entry — Venue entry"
         - "health/immunization — Immunization and vaccination records"
         - "health/public-health-statistics — Population health statistics"
+        - "retail/age-restricted-sale — Age-restricted sale"
+        - "retail/tobacco-age-verification — Tobacco age verification"
+        - "telecommunications/subscriber-identification — Subscriber identification"
         - "a new family — described below"
     validations:
       required: true
