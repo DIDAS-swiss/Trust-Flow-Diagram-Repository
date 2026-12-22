@@ -9,7 +9,7 @@ People follow the same rules through the [README](README.md),
 - [EDITORIAL_POLICY.md](EDITORIAL_POLICY.md): language and editorial rules for
   all text, common to the DIDAS repositories.
 - [CLASSIFICATION.md](CLASSIFICATION.md): sectors, families, functions and the
-  states that define how flows compose.
+  conditions that define how flows compose.
 
 ## Rules
 
