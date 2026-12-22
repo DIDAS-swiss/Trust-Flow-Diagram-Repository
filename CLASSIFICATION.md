@@ -335,10 +335,25 @@ then require or provide it, and the classification check reports this as a
 note with the link rather than as an error. `check-upstream-sync.py` compares
 only `conditions.yaml`, so a proposed entry does not count as drift.
 
-When the sync brings the condition into `conditions.yaml`, the check notes that
-the proposed entry is now upstream; remove it, and the families keep the same
-id. If upstream accepts the concept under another id, the families switch to
-that id in the same pull request.
+The round trip is automated by the *upstream proposals* workflow and
+`scripts/upstream-proposals.py`, and every change it makes arrives here as a
+pull request:
+
+1. An entry without `proposed_upstream` is proposed after the merge: the
+   workflow opens an issue on
+   [Accelerate-GmbH/industry-function-graph](https://github.com/Accelerate-GmbH/industry-function-graph),
+   the canonical source of the graph, with the entry as a YAML block and the
+   families that need it, and opens a pull request here that records the link.
+   It needs the secret `UPSTREAM_PROPOSALS_TOKEN`; without it, it reports what
+   it would propose.
+2. Once the published graph defines the condition, the workflow copies the
+   upstream definition into `conditions.yaml`, removes the proposed entry and
+   opens a pull request. The families keep the same id.
+3. If upstream adopts the concept under another id, or points to an existing
+   condition, the entry stays pending and the families are switched by hand.
+
+`python3 scripts/upstream-proposals.py plan` shows where each proposed
+condition stands.
 
 ### What is deliberately not here
 

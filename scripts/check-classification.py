@@ -236,9 +236,14 @@ def load_proposed(conditions: dict | None, errors: list[str],
             errors.append(f"{PROPOSED_PATH.name}: every entry needs an `id`")
             continue
         ident = str(entry["id"])
-        for field in ("title", "kind", "definition", "proposed_upstream"):
+        for field in ("title", "kind", "definition", "needed_by"):
             if not entry.get(field):
                 errors.append(f"{PROPOSED_PATH.name}: {ident} has no `{field}`")
+        if not entry.get("proposed_upstream"):
+            notes.append(
+                f"{PROPOSED_PATH.name}: {ident} is not proposed upstream yet. The "
+                f"upstream proposals workflow opens the proposal after the merge"
+            )
         if conditions and ident in conditions:
             notes.append(
                 f"{PROPOSED_PATH.name}: {ident} is now in {CONDITIONS_PATH.name}. "
@@ -350,7 +355,7 @@ def check_conditions_block(where: str, family: dict, conditions: dict | None,
             if entry is not None and entry.get("_proposed"):
                 notes.append(
                     f"{where}: `conditions.{field}` names {value!r}, proposed upstream "
-                    f"and not yet in {CONDITIONS_PATH.name}: {entry.get('proposed_upstream')}"
+                    f"and not yet in {CONDITIONS_PATH.name}: {entry.get('proposed_upstream') or 'proposal pending'}"
                 )
                 continue
             if str(value) not in conditions:
