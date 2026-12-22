@@ -438,7 +438,7 @@ version lives there.
    is `none` unless there is a design, prototype, pilot or production system to
    link. See below.
 
-Then add four lines to `<sector>/sector.yaml` and run the check:
+Then add these lines to `<sector>/sector.yaml` and run the check:
 
 ```yaml
       - id: F-12
